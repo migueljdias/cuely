@@ -4,7 +4,7 @@
       "verifiedOn": "2026-11-21"
     },
     "amazon-s3": {
-      "verifiedOn": "2026-11-18"
+      "verifiedOn": "2026-11-30"
     },
     "cached-polling": {
       "verifiedOn": "2026-11-18"
@@ -24,11 +24,14 @@
     "lemon-squeezy": {
       "verifiedOn": "2026-11-16"
     },
+    "meilisearch": {
+      "verifiedOn": "2026-11-30"
+    },
     "neon": {
-      "verifiedOn": "2026-11-20"
+      "verifiedOn": "2026-11-30"
     },
     "neon-auth": {
-      "verifiedOn": "2026-11-20"
+      "verifiedOn": "2026-11-30"
     },
     "netlify": {
       "verifiedOn": "2026-11-18"
@@ -55,16 +58,19 @@
       "verifiedOn": "2026-11-16"
     },
     "shopify": {
-      "verifiedOn": "2026-11-27"
+      "verifiedOn": "2026-11-30"
     },
     "supabase": {
-      "verifiedOn": "2026-11-28"
+      "verifiedOn": "2026-11-30"
     },
     "supabase-auth": {
-      "verifiedOn": "2026-11-28"
+      "verifiedOn": "2026-11-30"
     },
     "supabase-realtime": {
-      "verifiedOn": "2026-11-28"
+      "verifiedOn": "2026-11-30"
+    },
+    "trigger-dev": {
+      "verifiedOn": "2026-11-30"
     },
     "upstash-redis": {
       "verifiedOn": "2026-11-26",
