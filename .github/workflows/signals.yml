@@ -62,7 +62,18 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/signals.json db/seed.sql
           git commit -m "$title"
-          if ! git push origin "HEAD:$BASE"; then
+          pushed=false
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:$BASE"; then pushed=true; break; fi
+            # Another data job published first. Each job owns its own data files, so put this
+            # commit on top of theirs and rebuild the generated seed from both.
+            git fetch origin "$BASE"
+            git rebase -X theirs "origin/$BASE" || break
+            npm run -s db:sql
+            git add db/seed.sql
+            git commit --amend --no-edit
+          done
+          if [ "$pushed" != true ]; then
             # The branch refuses direct pushes: file the report so the change isn't lost silently.
             gh issue create --title "$title (not published: push to $BASE refused)" --body-file "$RUNNER_TEMP/signals-report.md"
             exit 1
