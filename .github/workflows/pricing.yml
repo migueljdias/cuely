@@ -72,15 +72,17 @@ jobs:
           cat "$RUNNER_TEMP/facts-report.md" >> "$GITHUB_STEP_SUMMARY"
 
       # Nothing is published unless the catalog still typechecks and every test passes with the new facts.
+      # Runs even when the Claude step failed (e.g. no API credit): what it already wrote passed the published checks.
       - name: Regenerate the seed and check
-        if: steps.read.outputs.changed == 'true' || steps.read.outputs.confirmed == 'true' || steps.facts.outputs.changed == 'true'
+        id: check
+        if: ${{ !cancelled() && (steps.read.outputs.changed == 'true' || steps.read.outputs.confirmed == 'true' || steps.facts.outputs.changed == 'true') }}
         run: |
           npm run -s db:sql
           npm run typecheck
           npm test
 
       - name: Publish
-        if: steps.read.outputs.changed == 'true' || steps.read.outputs.confirmed == 'true' || steps.facts.outputs.changed == 'true'
+        if: ${{ !cancelled() && steps.check.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
           BASE: ${{ github.event.repository.default_branch }}
