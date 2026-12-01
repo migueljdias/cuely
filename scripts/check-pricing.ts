@@ -4,8 +4,11 @@
  * changed, and prints a report of what changed and which amounts quoted in the
  * catalog are no longer on the page.
  *
- * It never edits the catalog's facts: scripts/update-facts.ts does that for the pages
- * this reports as changed.
+ * It never changes the catalog's facts: scripts/update-facts.ts does that for the pages
+ * this reports as changed. It does move a tool's "verified" date in data/facts.json to
+ * today when the page still has exactly the lines its facts were last checked against
+ * and every amount the catalog quotes is still on it, so a page that hasn't changed
+ * doesn't look stale.
  *
  * Usage: npx tsx scripts/check-pricing.ts [--report <file>] [--changes <file>] [--only <slug,slug>] [--dry-run] [--html-dir <dir>]
  *
@@ -17,9 +20,11 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { tools } from "@/catalog";
+import type { FactsFile } from "@/freshness/facts";
 import { MIN_READABLE_LINES, diffLines, missingAmounts, priceLines, type PricingSnapshot } from "@/freshness/pricing";
 
 const DIR = path.resolve(import.meta.dirname, "..", "data", "pricing");
+const FACTS = path.resolve(import.meta.dirname, "..", "data", "facts.json");
 const USER_AGENT = "Mozilla/5.0 (compatible; CuelyFreshness/1.0; +https://cuely.dev)";
 const TIMEOUT_MS = 25_000;
 const CONCURRENCY = 6;
@@ -75,6 +80,8 @@ interface Result {
   added: string[];
   removed: string[];
   missing: string[];
+  /** The page is as it was when the facts were last checked, and every quoted amount is on it. */
+  confirmed?: boolean;
 }
 
 async function check(tool: (typeof tools)[number]): Promise<Result> {
@@ -90,7 +97,11 @@ async function check(tool: (typeof tools)[number]): Promise<Result> {
   const before = readSnapshot(tool.slug);
   const { added, removed } = diffLines(before?.lines ?? [], lines);
   const moved = before?.url !== tool.pricingUrl;
-  if (before && !moved && added.length === 0 && removed.length === 0) return { ...base, status: "unchanged", missing };
+  if (before && !moved && added.length === 0 && removed.length === 0) {
+    // Only when the facts were checked on or after the day these lines were first read: a change held for a person stays unconfirmed.
+    const confirmed = missing.length === 0 && before.readOn <= tool.verifiedOn;
+    return { ...base, status: "unchanged", missing, confirmed };
+  }
   if (!dryRun) {
     const snapshot: PricingSnapshot = { slug: tool.slug, url: tool.pricingUrl, readOn: today, lines };
     writeFileSync(path.join(DIR, `${tool.slug}.json`), `${JSON.stringify(snapshot, null, 2)}\n`);
@@ -161,5 +172,21 @@ if (changesPath) {
   writeFileSync(changesPath, `${JSON.stringify(changed, null, 2)}\n`);
 }
 
+// Pages that still say what the facts say: the facts are verified as of today.
+let reconfirmed = false;
+const confirmedSlugs = results.filter((r) => r.confirmed).map((r) => r.slug);
+if (confirmedSlugs.length && !dryRun) {
+  const file = JSON.parse(readFileSync(FACTS, "utf8")) as FactsFile;
+  for (const slug of confirmedSlugs) {
+    const current = file.tools[slug];
+    if (!current || current.verifiedOn < today) file.tools[slug] = { ...current, verifiedOn: today };
+  }
+  const sorted: FactsFile = { tools: Object.fromEntries(Object.entries(file.tools).sort(([a], [b]) => a.localeCompare(b))) };
+  const body = `${JSON.stringify(sorted, null, 2)}\n`;
+  reconfirmed = body !== readFileSync(FACTS, "utf8");
+  if (reconfirmed) writeFileSync(FACTS, body);
+}
+console.log(`${confirmedSlugs.length} unchanged pages still match the catalog's facts; their verified date is ${dryRun ? "left as it is (dry run)" : "now " + today}.`);
+
 const wrote = results.some((r) => r.status === "changed" || r.status === "new");
-if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `changed=${wrote && !dryRun}\n`);
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `changed=${wrote && !dryRun}\nconfirmed=${reconfirmed}\n`);
