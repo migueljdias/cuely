@@ -1,7 +1,7 @@
 {
   "slug": "claude-api",
   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-  "readOn": "2026-11-25",
+  "readOn": "2026-12-01",
   "lines": [
     "5m writes",
     "$8 /",
@@ -113,6 +113,7 @@
     "40,000 × $4 USD × 0.05 / 1,000,000",
     "$0.008 USD",
     "$0.428 USD",
-    "Tokens are pieces of text that models process. How many tokens the same text produces depends on the model’s tokenizer, the language, and the type of content. Claude 4.7 and later models and Claude Mythos Preview (claude-mythos-preview) use a newer tokenizer that produces approximately 30 percent mo…"
+    "Tokens are pieces of text that models process. How many tokens the same text produces depends on the model’s tokenizer, the language, and the type of content. Claude 4.7 and later models and Claude Mythos Preview (claude-mythos-preview) use a newer tokenizer that produces approximately 30 percent mo…",
+    "Buy credits on the Billing page (platform.claude.com/settings/billing) in the Claude Console. The minimum purchase is $5 USD."
   ]
 }
