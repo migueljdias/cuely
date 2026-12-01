@@ -227,13 +227,26 @@ if (noModel) {
   if (stop) held.push(stop);
 }
 
+// Every page loaded and still says what it said when the facts were last read: they are current as of today.
+// Only when the facts were read from these very pages (a snapshot newer than the facts means a change still waits).
+let reconfirmed = 0;
+for (const r of reads) {
+  const current = file.tools[r.tool.slug];
+  if (noModel || !current || !r.before || r.unread.length || r.pages.length === 0) continue;
+  if (due.includes(r) || !samePages(r.before.pages, r.pages) || r.before.readOn > current.readOn) continue;
+  if (current.readOn < today) {
+    file.tools[r.tool.slug] = { ...current, readOn: today };
+    reconfirmed++;
+  }
+}
+
 const unread = reads.flatMap((r) => r.unread.map((u) => ({ tool: r.tool.name, ...u })));
 const unreadPages = [...new Map(unread.map((u) => [u.url, u])).values()];
 const pagesRead = new Set(reads.flatMap((r) => r.pages.map((p) => p.url))).size;
 
 const L: string[] = [
   `Compliance pages read on ${today}: ${selected.length} tools, ${pagesRead} pages read, ${unreadPages.length} could not be read. ${
-    noModel ? "Pages only; no facts were re-read." : `${due.length} tools had changed pages: ${updated.length} updated, ${confirmed.length} confirmed, ${held.length} held for a person.`
+    noModel ? "Pages only; no facts were re-read." : `${due.length} tools had changed pages: ${updated.length} updated, ${confirmed.length} confirmed, ${held.length} held for a person. ${reconfirmed} tools with unchanged pages are now marked read on ${today}.`
   }`,
 ];
 if (updated.length) L.push("", "## Updated", "", ...updated.sort());
