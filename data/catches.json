@@ -65,7 +65,7 @@
     "b2b-saas#1c3897eb4c": {
       "verifiedOn": "2026-11-07",
       "askedOn": "2026-12-02",
-      "askedWith": "8a8bdab2cb42"
+      "askedWith": "bebe1cd779eb"
     },
     "b2b-saas#ce0d9ebc10": {
       "verifiedOn": "2026-12-02",
@@ -239,7 +239,7 @@
     "marketplace#abd56453ef": {
       "verifiedOn": "2026-11-07",
       "askedOn": "2026-12-02",
-      "askedWith": "ab00c78fa516"
+      "askedWith": "e3603fbf98a0"
     },
     "marketplace#edefc3683e": {
       "verifiedOn": "2026-12-02",
@@ -314,9 +314,9 @@
     "online-store#bfb7ff4375": {
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
-      "askedWith": "263ac189189b",
+      "askedWith": "3db0e6c3003c",
       "text": "For a custom checkout on Stripe, Stripe Tax adds $0.50 per transaction where you're registered, on top of 2.9% + 30¢ card fees.",
-      "lines": "bbd5a6c4aa685baa"
+      "lines": "ef2a40247528f836"
     },
     "rag-ingest": {
       "verifiedOn": "2026-12-02",
