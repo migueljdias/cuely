@@ -14,7 +14,8 @@
     "ai-agent-app#8b544a1a33": {
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
-      "lines": "c48be50afae0c44a"
+      "lines": "c48be50afae0c44a",
+      "askedWith": "cf3301be70dc"
     },
     "ai-agent-app#9d961b5c37": {
       "verifiedOn": "2026-12-02",
@@ -63,9 +64,10 @@
       "askedWith": "3609fb7015ec"
     },
     "b2b-saas#1c3897eb4c": {
-      "verifiedOn": "2026-11-07",
+      "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
-      "askedWith": "bebe1cd779eb"
+      "askedWith": "205f05f4e931",
+      "lines": "137852fc93f47b16"
     },
     "b2b-saas#ce0d9ebc10": {
       "verifiedOn": "2026-12-02",
@@ -237,9 +239,10 @@
       "lines": "f52e05b339c7581e"
     },
     "marketplace#abd56453ef": {
-      "verifiedOn": "2026-11-07",
+      "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
-      "askedWith": "e3603fbf98a0"
+      "askedWith": "e7ddbf44922e",
+      "lines": "f9a7ed7f8f86d025"
     },
     "marketplace#edefc3683e": {
       "verifiedOn": "2026-12-02",
