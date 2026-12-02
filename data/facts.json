@@ -1,28 +1,69 @@
 {
   "tools": {
+    "ably": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "amazon-route-53": {
       "verifiedOn": "2026-12-02"
     },
     "amazon-s3": {
       "verifiedOn": "2026-12-02"
     },
+    "amazon-ses": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "apns-direct": {
       "verifiedOn": "2026-12-02"
+    },
+    "better-auth": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "better-stack": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "cached-polling": {
       "verifiedOn": "2026-12-02"
     },
     "claude-api": {
-      "verifiedOn": "2026-11-25"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "clerk": {
       "verifiedOn": "2026-12-02"
     },
+    "cloudflare-dns": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "cloudflare-r2": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "cloudflare-workers": {
       "verifiedOn": "2026-12-02"
     },
+    "doppler": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "expo-eas": {
+      "verifiedOn": "2026-11-07",
+      "askedOn": "2026-12-02"
+    },
     "firebase-cloud-messaging": {
       "verifiedOn": "2026-12-02"
+    },
+    "gemini-api": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "infisical": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "inngest": {
       "verifiedOn": "2026-12-02"
@@ -30,14 +71,20 @@
     "lemon-squeezy": {
       "verifiedOn": "2026-12-02"
     },
+    "liveblocks": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "meilisearch": {
       "verifiedOn": "2026-12-02"
     },
     "neon": {
-      "verifiedOn": "2026-11-30"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "neon-auth": {
-      "verifiedOn": "2026-11-30"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "netlify": {
       "verifiedOn": "2026-12-02"
@@ -46,7 +93,8 @@
       "verifiedOn": "2026-12-02"
     },
     "openai-api": {
-      "verifiedOn": "2026-11-20"
+      "verifiedOn": "2026-11-20",
+      "askedOn": "2026-12-02"
     },
     "paddle": {
       "verifiedOn": "2026-12-02"
@@ -60,26 +108,62 @@
     "plausible": {
       "verifiedOn": "2026-12-02"
     },
+    "posthog": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "postmark": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "pusher": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "render": {
       "verifiedOn": "2026-12-02"
+    },
+    "resend": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "revenuecat": {
       "verifiedOn": "2026-12-02"
     },
+    "sentry": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "shopify": {
-      "verifiedOn": "2026-11-30"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "stripe": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "supabase": {
-      "verifiedOn": "2026-11-30"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "supabase-auth": {
-      "verifiedOn": "2026-11-30"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "supabase-realtime": {
-      "verifiedOn": "2026-11-30"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "trigger-dev": {
       "verifiedOn": "2026-12-02"
+    },
+    "turbopuffer": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "turso": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "upstash-redis": {
       "verifiedOn": "2026-12-02",
@@ -87,6 +171,18 @@
     },
     "vercel": {
       "verifiedOn": "2026-12-02"
+    },
+    "vercel-blob": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "vercel-web-analytics": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "workos-authkit": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     }
   }
 }
