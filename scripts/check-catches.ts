@@ -22,7 +22,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { handCatches } from "@/catalog";
-import { decideCatch, dueToAsk, linesHash, relevantLines, type CatchesFile, type CatchProposal } from "@/freshness/catches";
+import { askInput, decideCatch, dueToAsk, linesHash, relevantLines, type CatchesFile, type CatchProposal } from "@/freshness/catches";
 import { htmlToLines } from "@/freshness/pricing";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -180,7 +180,7 @@ for (const c of handCatches) {
     : { ok: true, lines: read.length === 1 ? (read[0].page as { lines: string[] }).lines : read.flatMap((r) => [`=== ${r.url} ===`, ...(r.page as { lines: string[] }).lines]) };
   if (!page.ok) {
     // Claude reads it with its own fetch tool; until that confirms it, the date stays as it was.
-    if (dueToAsk(file.catches[c.key], today)) toAsk.push({ c, lines: null, relevant: [], hash: "" });
+    if (dueToAsk(file.catches[c.key], today, askInput(file.catches[c.key]?.text ?? c.text, urlsOf(c)))) toAsk.push({ c, lines: null, relevant: [], hash: "" });
     unread.push(`- ${c.where}: ${failed!.url} (${page.error})`);
     continue;
   }
@@ -190,7 +190,7 @@ for (const c of handCatches) {
   if (before?.lines === hash) {
     if (before.verifiedOn < today) file.catches[c.key] = { ...before, verifiedOn: today };
     confirmedSame.push(c.where);
-  } else if (dueToAsk(before, today)) {
+  } else if (dueToAsk(before, today, askInput(before?.text ?? c.text, urlsOf(c)))) {
     toAsk.push({ c, lines: page.lines, relevant, hash });
   } else {
     waiting.push(`- ${c.where} (${c.source}), asked ${before!.askedOn}`);
@@ -207,7 +207,7 @@ if (toAsk.length && !hasKey) {
     }
     const before = file.catches[c.key];
     const current = before?.text ?? c.text;
-    file.catches[c.key] = { ...(before ?? { verifiedOn: c.verifiedOn }), askedOn: today };
+    file.catches[c.key] = { ...(before ?? { verifiedOn: c.verifiedOn }), askedOn: today, askedWith: askInput(current, urlsOf(c)) };
     try {
       const answer = await ask(c, current, lines ? pageForModel(lines, relevant) : null);
       if ("refused" in answer) {

@@ -24,14 +24,25 @@ export interface CatchUpdate {
   lines?: string;
   /** Date Claude was last asked about this catch; spaces out re-asks after one is held. */
   askedOn?: string;
+  /** What it was asked with (wording and pages); a change there means it is asked again at once. */
+  askedWith?: string;
+}
+
+/** Fingerprint of what a catch is checked with: its current wording and the pages it cites. */
+export function askInput(text: string, urls: string[]): string {
+  return createHash("sha256").update([text, ...urls].join("\n")).digest("hex").slice(0, 12);
 }
 
 /** After Claude's answer on a catch is held for a person, it is asked again after this many days. */
 export const REASK_AFTER_DAYS = 7;
 
-/** Whether a catch whose page lines changed should go to Claude today. */
-export function dueToAsk(entry: CatchUpdate | undefined, today: string): boolean {
+/**
+ * Whether a catch whose page lines changed should go to Claude today. A catch whose
+ * wording or cited pages changed since it was last asked always goes.
+ */
+export function dueToAsk(entry: CatchUpdate | undefined, today: string, input?: string): boolean {
   if (!entry?.askedOn) return true;
+  if (input && entry.askedWith !== input) return true;
   if (entry.askedOn >= today) return false;
   if (entry.verifiedOn >= entry.askedOn) return true;
   return (Date.parse(today) - Date.parse(entry.askedOn)) / 86_400_000 >= REASK_AFTER_DAYS;
