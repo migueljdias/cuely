@@ -1,3 +1,330 @@
 {
-  "catches": {}
+  "catches": {
+    "ai-agent-app#06d4860da9": {
+      "verifiedOn": "2026-11-20",
+      "askedOn": "2026-12-02"
+    },
+    "ai-agent-app#701a4ed37f": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "ec278145fd9ca6d0"
+    },
+    "ai-agent-app#8b544a1a33": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "c48be50afae0c44a"
+    },
+    "ai-agent-app#9d961b5c37": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "text": "Vercel functions run at most 300 seconds on Hobby and 800 on Pro (1800 in beta), so an agent loop inside a request fails on long tasks; run it as a background job with one step per call.",
+      "lines": "501fc567438e1253"
+    },
+    "ai-docs-app#473ae5050e": {
+      "verifiedOn": "2026-11-07",
+      "askedOn": "2026-12-02"
+    },
+    "ai-docs-app#8482146f53": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "text": "Vercel functions run at most 300 seconds on Hobby and 800 on Pro (1800 in beta), counting streamed responses; parse long PDFs in a background job.",
+      "lines": "dc2e920f4786bfa7"
+    },
+    "ai-docs-app#aa54c70bc1": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "cabcf243482a8756"
+    },
+    "ai-docs-app#ceaa0020b3": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "c757b77bd5846c7e"
+    },
+    "app-store-fees": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "b59ba27070a3c801"
+    },
+    "appsheet-in-workspace": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "a180ba092676fc7e"
+    },
+    "b2b-saas#1431cf3504": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "text": "Stripe isn't a merchant of record by default: registering for and filing sales tax and VAT is yours. Stripe's opt-in Managed Payments (3.5% per transaction on top of Payments fees) or Paddle will file it for you.",
+      "lines": "174e0d4a191fc215"
+    },
+    "b2b-saas#1c3897eb4c": {
+      "verifiedOn": "2026-11-07",
+      "askedOn": "2026-12-02"
+    },
+    "b2b-saas#ce0d9ebc10": {
+      "verifiedOn": "2026-11-06",
+      "askedOn": "2026-12-02"
+    },
+    "background-checks": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "1b7f624f1395ad88"
+    },
+    "browser-extension#91785b84f3": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "b95ffa63884d9b0f"
+    },
+    "browser-extension#c06aabc23f": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "ebb2ef7a42502b68"
+    },
+    "browser-extension#f2dc113b7f": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "6404b63e895c1118"
+    },
+    "connect-pricing": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "612e339a0c29edca"
+    },
+    "consumer-web-app#238fe0ed53": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "b15d40012566fe41"
+    },
+    "consumer-web-app#275191e46a": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "text": "On standard Payments Stripe isn't a merchant of record: registering for and filing sales tax and VAT where your customers live is yours unless you add Managed Payments, Stripe's merchant of record option, at 3.5% per transaction on top of Payments fees. Paddle files it for you for 5% + 50¢ per sale.",
+      "lines": "d499850759336de6"
+    },
+    "consumer-web-app#80206ba498": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "text": "Next.js on Workers runs through the OpenNext adapter, which doesn't support the edge runtime and supports Node middleware only experimentally (since 1.20.3), and the Worker's gzip size must stay under 3 MiB on Free and 10 MiB on Paid.",
+      "lines": "b6604cfb92f2cfbb"
+    },
+    "consumer-web-app#f8a60de7a8": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "4aa595728dfe3544"
+    },
+    "daily-web-game#4802ce630d": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "text": "Upstash Redis Free is 500K commands a month; pay as you go is $0.20 per 100K with a budget you set, and Free, pay as you go and most Fixed plans allow up to 10,000 commands a second (16,000 on Fixed 100GB and 500GB).",
+      "lines": "e67d3a33f68f63bc"
+    },
+    "daily-web-game#a9b762fa9d": {
+      "verifiedOn": "2026-11-09",
+      "askedOn": "2026-12-02"
+    },
+    "daily-web-game#aff85df813": {
+      "verifiedOn": "2026-11-09",
+      "askedOn": "2026-12-02"
+    },
+    "daily-web-game#c2718ba3c9": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "2bb13df2a4b1f14b"
+    },
+    "daily-web-game#ed021e78db": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "0d3c05304a336f74"
+    },
+    "developer-api#7417da4069": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "e1663f212b4df2a3"
+    },
+    "developer-api#b389c87789": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "60077ea666aa5c5b"
+    },
+    "developer-api#ccf6411104": {
+      "verifiedOn": "2026-11-07",
+      "askedOn": "2026-12-02"
+    },
+    "developer-api#ddf8862220": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "85ee92e18598400e"
+    },
+    "game-count-in-redis": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "text": "Count votes in Redis, not with a database count on every view: Upstash runs up to 10,000 commands a second on Free, Pay as You Go and most Fixed plans (16,000 on Fixed 100GB and 500GB), with 500K a month free and $0.20 per 100K after, so set its budget cap. Cloudflare KV can't count votes: it allows 1 write per second to the same key.",
+      "lines": "52cd14fe82de9f93"
+    },
+    "game-free-plans-stop": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "63aa163340c0ae29"
+    },
+    "game-poll-dont-push": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "a3aca3ba57977151"
+    },
+    "hipaa-baa": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "internal-dont-build": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "f37ee6cfb5c39be2"
+    },
+    "internal-tool#1c9b5047c1": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "1ddfc9e04339baec"
+    },
+    "internal-tool#4c82d0f2e6": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "dfe35428ab47ea86"
+    },
+    "internal-tool#cdebf3b7c3": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "e3b0c44298fc1c14"
+    },
+    "ios-in-app-purchase": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "1d27103bc4865620"
+    },
+    "ios-sdk-minimum": {
+      "verifiedOn": "2026-11-18",
+      "askedOn": "2026-12-02"
+    },
+    "marketplace#46d730d3c2": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "7c1eab83c7cea62f"
+    },
+    "marketplace#820d1c4ab6": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "text": "With Stripe handling pricing for connected accounts there are no extra Connect fees; if you handle pricing it's $2 per monthly active account and 0.25% + 25¢ per payout. Instant payouts are 1% of payout volume either way.",
+      "lines": "f52e05b339c7581e"
+    },
+    "marketplace#abd56453ef": {
+      "verifiedOn": "2026-11-07",
+      "askedOn": "2026-12-02"
+    },
+    "marketplace#edefc3683e": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "text": "Stripe issues 1099-K forms for connected accounts only where Stripe controls pricing or the connected account pays fees directly to Stripe; where the platform controls pricing, the platform files any 1099s.",
+      "lines": "2291419f23307658"
+    },
+    "meter-usage": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "e7b1994afe0537f5"
+    },
+    "mobile-subscription-app#a1502f3246": {
+      "verifiedOn": "2026-11-07",
+      "askedOn": "2026-12-02"
+    },
+    "mobile-subscription-app#b6d493eb22": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "e5cab4d9305078b5"
+    },
+    "mobile-subscription-app#b8a0acb69d": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "dddabf52e4244348"
+    },
+    "mobile-subscription-app#b92ef2371f": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "22933b086a45a35a"
+    },
+    "native-ios-app#667ddec3dd": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "0350f71019c0da8b"
+    },
+    "native-ios-app#6c7ae288d0": {
+      "verifiedOn": "2026-11-18",
+      "askedOn": "2026-12-02"
+    },
+    "native-ios-app#b6d493eb22": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "e5cab4d9305078b5"
+    },
+    "native-ios-app#c1e62076ca": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "1cb7b693b67b86f6"
+    },
+    "native-ios-app#d88e4ccc1c": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "ea31c84361b21990"
+    },
+    "online-store#5230841568": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "4fd4ffa09331374a"
+    },
+    "online-store#968f6c95ea": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "text": "A custom store on Medusa has no per-sale platform fee (0.0% GMV on every Cloud plan), but Medusa Cloud starts at $29/month and you add your own payment provider and build time.",
+      "lines": "b982a1e12687f3a0"
+    },
+    "online-store#bfb7ff4375": {
+      "verifiedOn": "2026-11-07",
+      "askedOn": "2026-12-02"
+    },
+    "rag-ingest": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "cabcf243482a8756"
+    },
+    "realtime-free-limits": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "text": "Live features have their own limits: Liveblocks Free allows 500 monthly active rooms and 10 people per room at once; Pro keeps the 10-per-room cap, so bigger sessions need Team ($500/month billed annually, 50 per room).",
+      "lines": "22e621362b99b74b"
+    },
+    "sign-in-with-apple": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "2242eab264ed7560"
+    },
+    "sms-10dlc": {
+      "verifiedOn": "2026-11-20",
+      "askedOn": "2026-12-02"
+    },
+    "sms-carrier-fees": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "64f8e09def361595"
+    },
+    "store-accounts": {
+      "verifiedOn": "2026-11-07",
+      "askedOn": "2026-12-02"
+    },
+    "store-fees": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "text": "The stores take a cut of in-app revenue: Apple 15% under the Small Business Program (up to $1M in proceeds a year), Google Play 10% + 5% billing fee on auto-renewing subscriptions for the first $1M in the US, EEA, UK, Australia and Japan.",
+      "lines": "11e8cda3875d637c"
+    },
+    "token-cost": {
+      "verifiedOn": "2026-11-07",
+      "askedOn": "2026-12-02"
+    }
+  }
 }
