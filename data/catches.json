@@ -20,8 +20,8 @@
       "text": "Vercel functions run at most 300 seconds on Hobby and 800 on Pro (1800 in beta), so an agent loop inside a request fails on long tasks; run it as a background job with one step per call.",
       "lines": "501fc567438e1253"
     },
-    "ai-docs-app#473ae5050e": {
-      "verifiedOn": "2026-11-07",
+    "ai-docs-app#1230e8e402": {
+      "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     },
     "ai-docs-app#8482146f53": {
@@ -253,14 +253,15 @@
       "askedOn": "2026-12-02",
       "lines": "0350f71019c0da8b"
     },
-    "native-ios-app#6c7ae288d0": {
-      "verifiedOn": "2026-11-18",
-      "askedOn": "2026-12-02"
-    },
     "native-ios-app#b6d493eb22": {
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
       "lines": "e5cab4d9305078b5"
+    },
+    "native-ios-app#bbb0c4005d": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "lines": "299f7a2153e2191a"
     },
     "native-ios-app#c1e62076ca": {
       "verifiedOn": "2026-12-02",
