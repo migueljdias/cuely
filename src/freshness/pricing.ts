@@ -18,7 +18,12 @@ export interface PricingSnapshot {
   readOn: string;
   /** The page's price and limit lines, in page order, without duplicates. */
   lines: string[];
+  /** How the lines were cut (LINES_FORMAT); absent on snapshots saved before table rows were kept together. */
+  format?: number;
 }
+
+/** Bumped when priceLines starts cutting pages differently, so the first read after it isn't taken for a price change. */
+export const LINES_FORMAT = 2;
 
 export interface PricingDiff {
   added: string[];
@@ -113,7 +118,11 @@ export const MIN_READABLE_LINES = 3;
  * Whether two reads state the same set of numbers (prices and limits), so a change between
  * them is only layout (cells joined into rows, repeats merged). A new or removed number is a change.
  */
-export function sameAmounts(before: string[], after: string[]): boolean {
+export function sameAmounts(before: string[], after: string[], { dollarsOnly = false } = {}): boolean {
+  if (dollarsOnly) {
+    const dollars = (lines: string[]) => [...new Set(lines.flatMap((l) => dollarAmounts(l)))].sort();
+    return JSON.stringify(dollars(before)) === JSON.stringify(dollars(after));
+  }
   const all = (lines: string[]) => [...new Set(lines.flatMap((l) => (l.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map(normalizeAmount)))].sort();
   return JSON.stringify(all(before)) === JSON.stringify(all(after));
 }

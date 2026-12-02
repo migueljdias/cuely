@@ -67,5 +67,7 @@ describe("price tables", () => {
     expect(sameAmounts(["$2.00", "$12.00"], ["Starter | $2.00 | $10.00"])).toBe(false);
     // A limit that changes while every price stays is still a change.
     expect(sameAmounts(["$20", "50 GB"], ["$20 | 25 GB"])).toBe(false);
+    // When the way lines are cut changes, only prices are compared once.
+    expect(sameAmounts(["$20"], ["Pro | 4 seats | $20"], { dollarsOnly: true })).toBe(true);
   });
 });

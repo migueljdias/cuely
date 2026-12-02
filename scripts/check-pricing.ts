@@ -24,7 +24,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import path from "node:path";
 import { tools } from "@/catalog";
 import { dueForRecheck, type FactsFile } from "@/freshness/facts";
-import { MIN_READABLE_LINES, diffLines, missingAmounts, priceLines, sameAmounts, type PricingSnapshot } from "@/freshness/pricing";
+import { LINES_FORMAT, MIN_READABLE_LINES, diffLines, missingAmounts, priceLines, sameAmounts, type PricingSnapshot } from "@/freshness/pricing";
 import { closeBrowser, renderPage } from "./browser";
 
 const DIR = path.resolve(import.meta.dirname, "..", "data", "pricing");
@@ -124,8 +124,11 @@ async function check(tool: (typeof tools)[number]): Promise<Result> {
   let { added, removed } = diffLines(before?.lines ?? [], lines);
   const moved = before?.url !== tool.pricingUrl;
   // Same amounts, only laid out differently (rows joined, a section moved): keep the new lines, but it isn't a price change.
-  if (before && !moved && (added.length || removed.length) && sameAmounts(before.lines, lines)) {
-    if (!dryRun) writeFileSync(path.join(DIR, `${tool.slug}.json`), `${JSON.stringify({ ...before, lines }, null, 2)}\n`);
+  // The first read after the lines are cut differently (LINES_FORMAT) compares prices only: row labels and limits
+  // that used to be dropped now show up, and that alone isn't a change.
+  const reformat = before?.format !== LINES_FORMAT;
+  if (before && !moved && (added.length || removed.length || reformat) && sameAmounts(before.lines, lines, { dollarsOnly: reformat })) {
+    if (!dryRun) writeFileSync(path.join(DIR, `${tool.slug}.json`), `${JSON.stringify({ ...before, lines, format: LINES_FORMAT }, null, 2)}\n`);
     relaid.push(tool.slug);
     added = [];
     removed = [];
@@ -139,7 +142,7 @@ async function check(tool: (typeof tools)[number]): Promise<Result> {
     return { ...base, status: "unchanged", missing, confirmed };
   }
   if (!dryRun) {
-    const snapshot: PricingSnapshot = { slug: tool.slug, url: tool.pricingUrl, readOn: today, lines };
+    const snapshot: PricingSnapshot = { slug: tool.slug, url: tool.pricingUrl, readOn: today, lines, format: LINES_FORMAT };
     writeFileSync(path.join(DIR, `${tool.slug}.json`), `${JSON.stringify(snapshot, null, 2)}\n`);
   }
   return before ? { ...base, status: "changed", added, removed, missing } : { ...base, status: "new", missing };
