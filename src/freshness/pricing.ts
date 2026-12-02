@@ -110,11 +110,11 @@ export function priceLines(html: string): string[] {
 export const MIN_READABLE_LINES = 3;
 
 /**
- * Whether two reads quote the same dollar amounts the same number of times, so a change
- * between them is only layout (lines joined or split), not a price.
+ * Whether two reads state the same set of numbers (prices and limits), so a change between
+ * them is only layout (cells joined into rows, repeats merged). A new or removed number is a change.
  */
 export function sameAmounts(before: string[], after: string[]): boolean {
-  const all = (lines: string[]) => lines.flatMap((l) => (l.match(/\$\s?\d[\d,]*(?:\.\d+)?/g) ?? []).map(normalizeAmount)).sort();
+  const all = (lines: string[]) => [...new Set(lines.flatMap((l) => (l.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map(normalizeAmount)))].sort();
   return JSON.stringify(all(before)) === JSON.stringify(all(after));
 }
 

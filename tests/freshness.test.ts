@@ -63,7 +63,9 @@ describe("price tables", () => {
   });
 
   it("reads layout-only changes as the same amounts", () => {
-    expect(sameAmounts(["$2.00", "$10.00", "Pro $20 per month"], priceLines(table))).toBe(true);
-    expect(sameAmounts(["$2.00", "$12.00"], ["gpt-6.2-sol | $2.00 | $10.00"])).toBe(false);
+    expect(sameAmounts(["Starter", "$2.00", "$10.00", "50 GB"], ["Starter | $2.00 | $10.00 | 50 GB"])).toBe(true);
+    expect(sameAmounts(["$2.00", "$12.00"], ["Starter | $2.00 | $10.00"])).toBe(false);
+    // A limit that changes while every price stays is still a change.
+    expect(sameAmounts(["$20", "50 GB"], ["$20 | 25 GB"])).toBe(false);
   });
 });
