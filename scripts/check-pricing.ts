@@ -24,7 +24,8 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import path from "node:path";
 import { tools } from "@/catalog";
 import { dueForRecheck, type FactsFile } from "@/freshness/facts";
-import { MIN_READABLE_LINES, diffLines, missingAmounts, priceLines, type PricingSnapshot } from "@/freshness/pricing";
+import { MIN_READABLE_LINES, diffLines, missingAmounts, priceLines, sameAmounts, type PricingSnapshot } from "@/freshness/pricing";
+import { closeBrowser, renderPage } from "./browser";
 
 const DIR = path.resolve(import.meta.dirname, "..", "data", "pricing");
 const FACTS = path.resolve(import.meta.dirname, "..", "data", "facts.json");
@@ -89,19 +90,46 @@ interface Result {
   confirmed?: boolean;
 }
 
+/** Pages that were read in a browser because the plain HTML lacked the numbers. */
+const rendered_: string[] = [];
+/** Snapshots rewritten because their lines were laid out differently, with the same amounts. */
+const relaid: string[] = [];
+
 async function check(tool: (typeof tools)[number]): Promise<Result> {
   const base = { slug: tool.slug, name: tool.name, url: tool.pricingUrl, verifiedOn: tool.verifiedOn, added: [], removed: [], missing: [] };
   const saved = htmlDir ? path.join(htmlDir, `${tool.slug}.html`) : null;
   const page: Page = saved && existsSync(saved) ? { ok: true, html: readFileSync(saved, "utf8") } : await fetchPage(tool.pricingUrl);
-  if (!page.ok) return { ...base, status: "error", detail: page.error };
-  const lines = priceLines(page.html);
-  if (lines.length < MIN_READABLE_LINES) {
-    return { ...base, status: "unreadable", detail: `${lines.length} price lines; the page likely needs a browser to render` };
+  let html = page.ok ? page.html : null;
+  let lines = html ? priceLines(html) : [];
+  let missing = html ? missingAmounts([tool.freeTier, tool.paidStartsAt], html) : [];
+  // Prices filled in by scripts (a country picker, a calculator) aren't in the plain HTML: render the page.
+  if (!saved && (lines.length < MIN_READABLE_LINES || missing.length > 0)) {
+    const rendered = await renderPage(tool.pricingUrl);
+    if (rendered) {
+      const rLines = priceLines(rendered);
+      const rMissing = missingAmounts([tool.freeTier, tool.paidStartsAt], rendered);
+      if (rLines.length >= MIN_READABLE_LINES && (lines.length < MIN_READABLE_LINES || rMissing.length < missing.length)) {
+        html = rendered;
+        lines = rLines;
+        missing = rMissing;
+        rendered_.push(`${tool.slug} (${rLines.length} price lines${rMissing.length ? `, still missing ${rMissing.join(", ")}` : ", every quoted amount found"})`);
+      }
+    }
   }
-  const missing = missingAmounts([tool.freeTier, tool.paidStartsAt], page.html);
+  if (!html) return { ...base, status: "error", detail: page.ok ? "no page" : page.error };
+  if (lines.length < MIN_READABLE_LINES) {
+    return { ...base, status: "unreadable", detail: `${lines.length} price lines, even rendered in a browser` };
+  }
   const before = readSnapshot(tool.slug);
-  const { added, removed } = diffLines(before?.lines ?? [], lines);
+  let { added, removed } = diffLines(before?.lines ?? [], lines);
   const moved = before?.url !== tool.pricingUrl;
+  // Same amounts, only laid out differently (rows joined, a section moved): keep the new lines, but it isn't a price change.
+  if (before && !moved && (added.length || removed.length) && sameAmounts(before.lines, lines)) {
+    if (!dryRun) writeFileSync(path.join(DIR, `${tool.slug}.json`), `${JSON.stringify({ ...before, lines }, null, 2)}\n`);
+    relaid.push(tool.slug);
+    added = [];
+    removed = [];
+  }
   if (before && !moved && added.length === 0 && removed.length === 0) {
     // Only when the facts were checked on or after the day these lines were first read: a change held for a person stays unconfirmed.
     // An amount the quick check can't find on the page is fine once Claude last read these same lines and kept the facts
@@ -172,6 +200,7 @@ if (only && selected.length !== only.length) {
 if (!dryRun) mkdirSync(DIR, { recursive: true });
 
 const results = await pool(selected, CONCURRENCY, check);
+await closeBrowser();
 const report = render(results);
 console.log(report);
 if (reportPath) writeFileSync(reportPath, report);
@@ -206,5 +235,7 @@ if (confirmedSlugs.length && !dryRun) {
 }
 console.log(`${confirmedSlugs.length} unchanged pages still match the catalog's facts; their verified date is ${dryRun ? "left as it is (dry run)" : "now " + today}.`);
 
-const wrote = results.some((r) => r.status === "changed" || r.status === "new");
+if (rendered_.length) console.log(`Read in a headless browser: ${rendered_.join("; ")}.`);
+if (relaid.length) console.log(`${relaid.length} pages kept their amounts but were laid out differently; their saved lines were updated: ${relaid.join(", ")}.`);
+const wrote = results.some((r) => r.status === "changed" || r.status === "new") || relaid.length > 0;
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `changed=${wrote && !dryRun}\nconfirmed=${reconfirmed}\nrecheck=${recheck.length > 0 && !dryRun}\n`);

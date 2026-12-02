@@ -170,6 +170,19 @@ async function ask(tool: (typeof tools)[number], lines: string[], added: string[
   };
 }
 
+/** Claude reads the pricing page itself; an "unchanged" must show every amount the facts quote in the lines it copied. */
+async function readItself(tool: (typeof tools)[number]): Promise<{ answer: Proposal | { refused: string }; lines: string[] }> {
+  const read = await askFetching(tool);
+  if ("refused" in read) return { answer: read, lines: [] };
+  const quoted = dollarAmounts([tool.freeTier, tool.paidStartsAt].filter(Boolean).join(" "));
+  const seen = new Set(dollarAmounts(read.lines.join(" ")));
+  const unseen = quoted.filter((a) => !seen.has(a));
+  if (read.proposal.verdict === "unchanged" && unseen.length) {
+    return { answer: { refused: `Said unchanged, but the page lines it copied don't show ${unseen.join(", ")}.` }, lines: read.lines };
+  }
+  return { answer: read.proposal, lines: read.lines };
+}
+
 const file = JSON.parse(readFileSync(FILE, "utf8")) as FactsFile;
 const published: string[] = [];
 const confirmed: string[] = [];
@@ -195,21 +208,18 @@ if (changes.length === 0) {
       let lines: string[];
       let answer: Proposal | { refused: string };
       if (change.fetch) {
-        const read = await askFetching(tool);
-        if ("refused" in read) {
-          answer = read;
-          lines = [];
-        } else {
-          ({ proposal: answer, lines } = read);
-          // Claude read the page itself, so the amounts the facts quote must be in the lines it copied.
-          const quoted = dollarAmounts([tool.freeTier, tool.paidStartsAt].filter(Boolean).join(" "));
-          const seen = new Set(dollarAmounts(lines.join(" ")));
-          const unseen = quoted.filter((a) => !seen.has(a));
-          if (answer.verdict === "unchanged" && unseen.length) answer = { refused: `Said unchanged, but the page lines it copied don't show ${unseen.join(", ")}.` };
-        }
+        ({ answer, lines } = await readItself(tool));
       } else {
         lines = (JSON.parse(readFileSync(snapshotFile, "utf8")) as PricingSnapshot).lines;
         answer = await ask(tool, lines, change.added, change.removed);
+        // The saved lines weren't enough to tell (a table that lost its labels, a partly read page):
+        // Claude reads the page itself once before anything waits for a person.
+        if (!("refused" in answer) && answer.verdict === "unsure") {
+          const firstTry = answer.note;
+          const second = await readItself(tool);
+          if (!("refused" in second.answer) && second.answer.verdict !== "unsure") ({ answer, lines } = second);
+          else answer = { refused: `${firstTry} Reading the page directly didn't settle it either${"refused" in second.answer ? `: ${second.answer.refused}` : `: ${second.answer.note}`}` };
+        }
       }
       if ("refused" in answer) {
         held.push(`- **${tool.name}** (${tool.pricingUrl}): ${answer.refused}`);
