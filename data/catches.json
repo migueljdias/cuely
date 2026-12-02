@@ -1,8 +1,10 @@
 {
   "catches": {
     "ai-agent-app#06d4860da9": {
-      "verifiedOn": "2026-11-20",
-      "askedOn": "2026-12-02"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "askedWith": "1a6b3f456b65",
+      "lines": "8217cddcc3db15fd"
     },
     "ai-agent-app#701a4ed37f": {
       "verifiedOn": "2026-12-02",
@@ -18,17 +20,20 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
       "text": "Vercel functions run at most 300 seconds on Hobby and 800 on Pro (1800 in beta), so an agent loop inside a request fails on long tasks; run it as a background job with one step per call.",
-      "lines": "501fc567438e1253"
+      "lines": "cc8c6380bb69087f",
+      "askedWith": "fc6e64081a43"
     },
     "ai-docs-app#1230e8e402": {
       "verifiedOn": "2026-12-02",
-      "askedOn": "2026-12-02"
+      "askedOn": "2026-12-02",
+      "askedWith": "3d06f0732c9d"
     },
     "ai-docs-app#8482146f53": {
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
       "text": "Vercel functions run at most 300 seconds on Hobby and 800 on Pro (1800 in beta), counting streamed responses; parse long PDFs in a background job.",
-      "lines": "dc2e920f4786bfa7"
+      "lines": "c92a0af9c8f81106",
+      "askedWith": "54f8a716e883"
     },
     "ai-docs-app#aa54c70bc1": {
       "verifiedOn": "2026-12-02",
@@ -54,15 +59,19 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
       "text": "Stripe isn't a merchant of record by default: registering for and filing sales tax and VAT is yours. Stripe's opt-in Managed Payments (3.5% per transaction on top of Payments fees) or Paddle will file it for you.",
-      "lines": "174e0d4a191fc215"
+      "lines": "8ad85335cebcba39",
+      "askedWith": "3609fb7015ec"
     },
     "b2b-saas#1c3897eb4c": {
       "verifiedOn": "2026-11-07",
-      "askedOn": "2026-12-02"
+      "askedOn": "2026-12-02",
+      "askedWith": "8a8bdab2cb42"
     },
     "b2b-saas#ce0d9ebc10": {
-      "verifiedOn": "2026-11-06",
-      "askedOn": "2026-12-02"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "askedWith": "b1fd5f01988d",
+      "lines": "94ff97d255a3b4aa"
     },
     "background-checks": {
       "verifiedOn": "2026-12-02",
@@ -98,13 +107,15 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
       "text": "On standard Payments Stripe isn't a merchant of record: registering for and filing sales tax and VAT where your customers live is yours unless you add Managed Payments, Stripe's merchant of record option, at 3.5% per transaction on top of Payments fees. Paddle files it for you for 5% + 50¢ per sale.",
-      "lines": "d499850759336de6"
+      "lines": "d499850759336de6",
+      "askedWith": "63b5ff23013c"
     },
     "consumer-web-app#80206ba498": {
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
       "text": "Next.js on Workers runs through the OpenNext adapter, which doesn't support the edge runtime and supports Node middleware only experimentally (since 1.20.3), and the Worker's gzip size must stay under 3 MiB on Free and 10 MiB on Paid.",
-      "lines": "b6604cfb92f2cfbb"
+      "lines": "15ac95b8a8e4ec16",
+      "askedWith": "e517e3bec4d9"
     },
     "consumer-web-app#f8a60de7a8": {
       "verifiedOn": "2026-12-02",
@@ -115,15 +126,20 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
       "text": "Upstash Redis Free is 500K commands a month; pay as you go is $0.20 per 100K with a budget you set, and Free, pay as you go and most Fixed plans allow up to 10,000 commands a second (16,000 on Fixed 100GB and 500GB).",
-      "lines": "e67d3a33f68f63bc"
+      "lines": "5ce37275817f899f",
+      "askedWith": "030f1efe678f"
     },
     "daily-web-game#a9b762fa9d": {
-      "verifiedOn": "2026-11-09",
-      "askedOn": "2026-12-02"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "askedWith": "24ce93d2d14e",
+      "lines": "068504920afe0859"
     },
     "daily-web-game#aff85df813": {
-      "verifiedOn": "2026-11-09",
-      "askedOn": "2026-12-02"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "askedWith": "bce0bbccad26",
+      "lines": "9ebf51f6fed122d1"
     },
     "daily-web-game#c2718ba3c9": {
       "verifiedOn": "2026-12-02",
@@ -146,8 +162,10 @@
       "lines": "60077ea666aa5c5b"
     },
     "developer-api#ccf6411104": {
-      "verifiedOn": "2026-11-07",
-      "askedOn": "2026-12-02"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "askedWith": "e6fdce80b90a",
+      "lines": "47b3cbab91410932"
     },
     "developer-api#ddf8862220": {
       "verifiedOn": "2026-12-02",
@@ -158,7 +176,8 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
       "text": "Count votes in Redis, not with a database count on every view: Upstash runs up to 10,000 commands a second on Free, Pay as You Go and most Fixed plans (16,000 on Fixed 100GB and 500GB), with 500K a month free and $0.20 per 100K after, so set its budget cap. Cloudflare KV can't count votes: it allows 1 write per second to the same key.",
-      "lines": "52cd14fe82de9f93"
+      "lines": "754b815a213f3865",
+      "askedWith": "f8b4393e518c"
     },
     "game-free-plans-stop": {
       "verifiedOn": "2026-12-02",
@@ -172,7 +191,8 @@
     },
     "hipaa-baa": {
       "verifiedOn": "2026-12-02",
-      "askedOn": "2026-12-02"
+      "askedOn": "2026-12-02",
+      "askedWith": "1b0b17d3ba51"
     },
     "internal-dont-build": {
       "verifiedOn": "2026-12-02",
@@ -200,8 +220,10 @@
       "lines": "1d27103bc4865620"
     },
     "ios-sdk-minimum": {
-      "verifiedOn": "2026-11-18",
-      "askedOn": "2026-12-02"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "askedWith": "3c40f34ee6c8",
+      "lines": "44e8694fb63a5895"
     },
     "marketplace#46d730d3c2": {
       "verifiedOn": "2026-12-02",
@@ -216,13 +238,15 @@
     },
     "marketplace#abd56453ef": {
       "verifiedOn": "2026-11-07",
-      "askedOn": "2026-12-02"
+      "askedOn": "2026-12-02",
+      "askedWith": "ab00c78fa516"
     },
     "marketplace#edefc3683e": {
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
       "text": "Stripe issues 1099-K forms for connected accounts only where Stripe controls pricing or the connected account pays fees directly to Stripe; where the platform controls pricing, the platform files any 1099s.",
-      "lines": "2291419f23307658"
+      "lines": "09c886184aef6bf9",
+      "askedWith": "3a302a82a18a"
     },
     "meter-usage": {
       "verifiedOn": "2026-12-02",
@@ -230,8 +254,10 @@
       "lines": "e7b1994afe0537f5"
     },
     "mobile-subscription-app#a1502f3246": {
-      "verifiedOn": "2026-11-07",
-      "askedOn": "2026-12-02"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "askedWith": "299020706f2c",
+      "lines": "f1d58ea004f09590"
     },
     "mobile-subscription-app#b6d493eb22": {
       "verifiedOn": "2026-12-02",
@@ -282,11 +308,15 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
       "text": "A custom store on Medusa has no per-sale platform fee (0.0% GMV on every Cloud plan), but Medusa Cloud starts at $29/month and you add your own payment provider and build time.",
-      "lines": "b982a1e12687f3a0"
+      "lines": "7b4ff33ed1de71ac",
+      "askedWith": "772bc4bcb415"
     },
     "online-store#bfb7ff4375": {
-      "verifiedOn": "2026-11-07",
-      "askedOn": "2026-12-02"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "askedWith": "263ac189189b",
+      "text": "For a custom checkout on Stripe, Stripe Tax adds $0.50 per transaction where you're registered, on top of 2.9% + 30¢ card fees.",
+      "lines": "bbd5a6c4aa685baa"
     },
     "rag-ingest": {
       "verifiedOn": "2026-12-02",
@@ -297,7 +327,8 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02",
       "text": "Live features have their own limits: Liveblocks Free allows 500 monthly active rooms and 10 people per room at once; Pro keeps the 10-per-room cap, so bigger sessions need Team ($500/month billed annually, 50 per room).",
-      "lines": "22e621362b99b74b"
+      "lines": "d8ca3ea2a699879d",
+      "askedWith": "e966677fe87f"
     },
     "sign-in-with-apple": {
       "verifiedOn": "2026-12-02",
@@ -306,7 +337,8 @@
     },
     "sms-10dlc": {
       "verifiedOn": "2026-11-20",
-      "askedOn": "2026-12-02"
+      "askedOn": "2026-12-02",
+      "askedWith": "5d0e684c88db"
     },
     "sms-carrier-fees": {
       "verifiedOn": "2026-12-02",
@@ -314,8 +346,10 @@
       "lines": "64f8e09def361595"
     },
     "store-accounts": {
-      "verifiedOn": "2026-11-07",
-      "askedOn": "2026-12-02"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "askedWith": "edc64219a346",
+      "lines": "f1a45320b2555ed9"
     },
     "store-fees": {
       "verifiedOn": "2026-12-02",
@@ -324,8 +358,10 @@
       "lines": "11e8cda3875d637c"
     },
     "token-cost": {
-      "verifiedOn": "2026-11-07",
-      "askedOn": "2026-12-02"
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02",
+      "askedWith": "f74aaed348c4",
+      "lines": "b5cffb3735897db0"
     }
   }
 }
