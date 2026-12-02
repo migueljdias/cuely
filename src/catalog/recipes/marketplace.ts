@@ -259,7 +259,7 @@ export const marketplace: Recipe = {
     {
       text: "Vercel's Hobby plan is for personal, non-commercial use; a marketplace that takes payments needs Pro ($20 a month per developer seat).",
       source: "https://vercel.com/pricing",
-      alsoFrom: ["https://vercel.com/docs/plans/hobby", "https://vercel.com/docs/limits/fair-use-guidelines"],
+      alsoFrom: ["https://vercel.com/legal/terms"],
       verifiedOn: V,
     },
   ],
