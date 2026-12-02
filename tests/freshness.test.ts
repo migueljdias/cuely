@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diffLines, dollarAmounts, htmlToLines, missingAmounts, priceLines } from "@/freshness/pricing";
+import { diffLines, dollarAmounts, htmlToLines, missingAmounts, priceLines, sameAmounts } from "@/freshness/pricing";
 
 const PAGE = `<!doctype html><html><head><title>Pricing $999</title><style>.a{width:10px}</style></head>
 <body>
@@ -50,5 +50,24 @@ describe("pricing page reading", () => {
     expect(missingAmounts(["Hobby, $0/month: 100,000 requests", "Pro: $20/month, then $0.30 per million"], PAGE)).toEqual([]);
     expect(missingAmounts(["Free", "Pro: $25/month, including $20 of usage"], PAGE)).toEqual(["$25"]);
     expect(missingAmounts([null, null], PAGE)).toEqual([]);
+  });
+});
+
+describe("price tables", () => {
+  const table = `<table><tr><th>Model</th><th>Input</th><th>Output</th></tr>
+    <tr><td><div>gpt-6.2-sol</div></td><td><span>$</span><span>2.00</span></td><td>$10.00</td></tr></table>
+    <p>Pro <b>$20</b> per month</p>`;
+
+  it("keeps a table row on one line, so a price keeps the name of what it prices", () => {
+    expect(priceLines(table)).toEqual(["gpt-6.2-sol | $2.00 | $10.00", "Pro $20 per month"]);
+  });
+
+  it("reads layout-only changes as the same amounts", () => {
+    expect(sameAmounts(["Starter", "$2.00", "$10.00", "50 GB"], ["Starter | $2.00 | $10.00 | 50 GB"])).toBe(true);
+    expect(sameAmounts(["$2.00", "$12.00"], ["Starter | $2.00 | $10.00"])).toBe(false);
+    // A limit that changes while every price stays is still a change.
+    expect(sameAmounts(["$20", "50 GB"], ["$20 | 25 GB"])).toBe(false);
+    // When the way lines are cut changes, only prices are compared once.
+    expect(sameAmounts(["$20"], ["Pro | 4 seats | $20"], { dollarsOnly: true })).toBe(true);
   });
 });

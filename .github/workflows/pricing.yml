@@ -15,6 +15,13 @@ on:
         description: "Tool slugs (comma-separated) whose facts to re-read even if their page didn't change"
         type: string
         default: ""
+  # On a pull request that changes the reader, it only reads the pages and reports. No key, nothing written.
+  pull_request:
+    paths:
+      - src/freshness/pricing.ts
+      - scripts/check-pricing.ts
+      - scripts/browser.ts
+      - .github/workflows/pricing.yml
 
 permissions:
   contents: write
@@ -22,12 +29,40 @@ permissions:
   issues: write
 
 concurrency:
-  group: pricing-freshness
+  group: pricing-${{ github.event_name == 'pull_request' && github.ref || 'freshness' }}
   cancel-in-progress: false
 
 jobs:
+  preview:
+    name: Read pricing pages (report only)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Install a headless browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Read every pricing page
+        shell: bash
+        run: npm run -s check:pricing -- --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+
   check:
     name: Read pricing pages
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -40,6 +75,10 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      # For pages that fill in their prices with scripts; only opened when a plain fetch finds no numbers.
+      - name: Install a headless browser
+        run: npx playwright install --with-deps chromium
 
       - name: Read pages and compare with the last read
         id: read

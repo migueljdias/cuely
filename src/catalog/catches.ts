@@ -159,7 +159,8 @@ export const CATCHES: Catch[] = [
     when: "sms",
     text: "Texts to US phones from a normal 10-digit number must go through a registered A2P 10DLC campaign, or carriers block them. Register before launch: Twilio lists a $4.50 one-time brand fee (low volume), a $15 campaign vetting fee and $1.50 to $10 a month per campaign. Toll-free numbers need their own verification.",
     source: "https://www.twilio.com/en-us/sms/pricing/us",
-    alsoFrom: ["https://help.twilio.com/articles/1260803965530-What-pricing-and-fees-are-associated-with-the-A2P-10DLC-service-"],
+    // help.twilio.com renders its articles with scripts; the same article is plain text on the old support host.
+    alsoFrom: ["https://support.twilio.com/hc/en-us/articles/1260803965530"],
     verifiedOn: "2026-11-20",
   },
   {

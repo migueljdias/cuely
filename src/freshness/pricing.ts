@@ -18,7 +18,12 @@ export interface PricingSnapshot {
   readOn: string;
   /** The page's price and limit lines, in page order, without duplicates. */
   lines: string[];
+  /** How the lines were cut (LINES_FORMAT); absent on snapshots saved before table rows were kept together. */
+  format?: number;
 }
+
+/** Bumped when priceLines starts cutting pages differently, so the first read after it isn't taken for a price change. */
+export const LINES_FORMAT = 2;
 
 export interface PricingDiff {
   added: string[];
@@ -45,19 +50,38 @@ function decodeEntities(text: string): string {
 
 /**
  * Visible text of an HTML page, one line per block element. Inline tags are removed
- * without a space, so "<span>$</span><span>20</span>" reads "$20".
+ * without a space, so "<span>$</span><span>20</span>" reads "$20". With rows, a table
+ * row is one line ("GPT-6 Luna | $0.10 | $0.50" rather than a bare "$0.10").
  */
-export function htmlToLines(html: string): string[] {
-  const text = html
+export function htmlToLines(html: string, opts: { rows?: boolean } = {}): string[] {
+  const blocks = new RegExp(`<\\/?(?:${BLOCK_TAGS})\\b[^>]*>`, "gi");
+  let text = html
     .replace(/<!--[\s\S]*?-->/g, " ")
-    .replace(/<(script|style|noscript|svg|template|head)\b[\s\S]*?<\/\1\s*>/gi, "\n")
-    .replace(new RegExp(`<\\/?(?:${BLOCK_TAGS})\\b[^>]*>`, "gi"), "\n")
-    .replace(/<[^>]+>/g, "");
+    .replace(/<(script|style|noscript|svg|template|head)\b[\s\S]*?<\/\1\s*>/gi, "\n");
+  if (opts.rows) {
+    // One line per table row, cells joined by " | ", so a price keeps the name of what it prices.
+    text = text.replace(/<tr\b[^>]*>([\s\S]*?)<\/tr\s*>/gi, (_row: string, inner: string) => {
+      const cells = inner.replace(/<t[dh]\b[^>]*>/gi, CELL).replace(blocks, " ").replace(/<[^>]+>/g, "");
+      return `\n${cells}\n`;
+    });
+  }
+  text = text.replace(blocks, "\n").replace(/<[^>]+>/g, "");
   return decodeEntities(text)
     .split("\n")
-    .map((line) => line.replace(/[\s ​]+/g, " ").trim())
+    .map((line) => {
+      const clean = line.replace(/[\s ​]+/g, " ").trim();
+      if (!clean.includes(CELL)) return clean;
+      return clean
+        .split(CELL)
+        .map((cell) => cell.trim())
+        .filter(Boolean)
+        .join(" | ");
+    })
     .filter(Boolean);
 }
+
+/** Marks a table cell boundary while a row is flattened; never appears in page text. */
+const CELL = "\u0001";
 
 const UNITS =
   "requests?|emails?|users?|seats?|members?|projects?|events?|hours?|minutes?|days?|builds?|credits?|tokens?|rows?|records?|domains?|environments?|identities|organizations?|connections?|messages?|invocations?|databases?|branches|apps?|sessions?|recordings?|replays?|errors?|spans|monitors?|operations?|reads?|writes?|commands?|vectors?|updates?";
@@ -77,7 +101,7 @@ const MAX_LINE = 300;
 export function priceLines(html: string): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
-  for (const line of htmlToLines(html)) {
+  for (const line of htmlToLines(html, { rows: true })) {
     if (!PRICE_OR_LIMIT.test(line)) continue;
     const kept = line.length > MAX_LINE ? `${line.slice(0, MAX_LINE)}…` : line;
     if (seen.has(kept)) continue;
@@ -89,6 +113,19 @@ export function priceLines(html: string): string[] {
 
 /** Fewer price lines than this means the page didn't render for a plain fetch (or blocked it). */
 export const MIN_READABLE_LINES = 3;
+
+/**
+ * Whether two reads state the same set of numbers (prices and limits), so a change between
+ * them is only layout (cells joined into rows, repeats merged). A new or removed number is a change.
+ */
+export function sameAmounts(before: string[], after: string[], { dollarsOnly = false } = {}): boolean {
+  if (dollarsOnly) {
+    const dollars = (lines: string[]) => [...new Set(lines.flatMap((l) => dollarAmounts(l)))].sort();
+    return JSON.stringify(dollars(before)) === JSON.stringify(dollars(after));
+  }
+  const all = (lines: string[]) => [...new Set(lines.flatMap((l) => (l.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map(normalizeAmount)))].sort();
+  return JSON.stringify(all(before)) === JSON.stringify(all(after));
+}
 
 export function diffLines(before: string[], after: string[]): PricingDiff {
   const b = new Set(before);

@@ -78,19 +78,19 @@ export const moreTools: Tool[] = [
     pitch: "The widest ecosystem of examples and libraries, with a very cheap small model.",
     bestFor: ["The most third-party examples and SDK support", "A cheap small model for simple requests"],
     watchOut: [
-      "Model names and prices change often; Cuely's read of the pricing table was partial, so confirm the model you pick on the page.",
+      "Model names and prices change often (gpt-6.2 replaced gpt-6.1 as the newest); confirm the model you pick on the page.",
     ],
     freeTier: null,
     paidStartsAt:
-      "gpt-6-luna: $0.10 per million input tokens, $0.50 output. gpt-6.1-sol: $2 input, $10 output. gpt-6-astra: $10 input, $50 output.",
+      "gpt-6.2-sol: $2 per million input tokens, $10 output (gpt-6.1-sol costs the same). gpt-6.2-astra: $8 input, $40 output. The smaller gpt-6.1-terra and gpt-6-luna cost less.",
     freeTierCommercialUse: null,
     openSource: false,
     selfHostable: false,
     baseline: 3,
     fit: {
-      low_cost: { weight: 1, reason: "gpt-6-luna is $0.10 / $0.50 per million tokens, about $33 a month at the profile." },
+      low_cost: { weight: 1, reason: "Small models (gpt-6.1-terra, gpt-6-luna) cost a fraction of gpt-6.2-sol for simple requests." },
     },
-    verifiedOn: V,
+    verifiedOn: "2026-12-02",
   },
 
   // ───────────────────────────── Vector search ─────────────────────────────

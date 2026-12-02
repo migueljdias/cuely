@@ -24,6 +24,7 @@ import { z } from "zod";
 import { handCatches } from "@/catalog";
 import { askInput, decideCatch, dueToAsk, linesHash, relevantLines, type CatchesFile, type CatchProposal } from "@/freshness/catches";
 import { htmlToLines } from "@/freshness/pricing";
+import { closeBrowser, renderPage } from "./browser";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const FILE = path.join(ROOT, "data", "catches.json");
@@ -61,10 +62,13 @@ function readPage(url: string): Promise<Page> {
           signal: AbortSignal.timeout(TIMEOUT_MS),
           headers: { "user-agent": USER_AGENT, accept: "text/html,application/xhtml+xml", "accept-language": "en-US,en" },
         });
-        if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
-        const lines = htmlToLines(await res.text());
-        if (lines.length < 5) return { ok: false, error: "loaded, but almost no text (the page may need a browser to render)" };
-        return { ok: true, lines };
+        const lines = res.ok ? htmlToLines(await res.text()) : [];
+        if (lines.length >= 5) return { ok: true, lines };
+        // Blocked or filled in by scripts: try the page in a headless browser.
+        const rendered = await renderPage(url);
+        const rLines = rendered ? htmlToLines(rendered) : [];
+        if (rLines.length >= 5) return { ok: true, lines: rLines };
+        return { ok: false, error: res.ok ? "loaded, but almost no text, even in a browser" : `HTTP ${res.status}` };
       } catch (e) {
         return { ok: false, error: e instanceof Error ? e.message : String(e) };
       }
@@ -167,6 +171,7 @@ const waiting: string[] = [];
 let stopModel: string | null = null;
 
 const pages = await pool([...new Set(handCatches.flatMap(urlsOf))], FETCHES, async (url) => [url, await readPage(url)] as const);
+await closeBrowser();
 const pageBy = new Map(pages);
 
 // Catches whose relevant lines are unchanged are confirmed with no model call; the rest go to Claude.

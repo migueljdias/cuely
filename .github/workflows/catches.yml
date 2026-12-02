@@ -22,6 +22,7 @@ on:
     paths:
       - src/freshness/catches.ts
       - scripts/check-catches.ts
+      - scripts/browser.ts
       - .github/workflows/catches.yml
 
 permissions:
@@ -50,6 +51,10 @@ jobs:
       - name: Install
         run: npm ci
 
+      # For pages that fill in their prices with scripts; only opened when a plain fetch finds no numbers.
+      - name: Install a headless browser
+        run: npx playwright install --with-deps chromium
+
       - name: Read every cited page
         shell: bash # with pipefail, so a failed read isn't hidden by tee
         run: npm run -s check:catches -- --no-model --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
@@ -73,6 +78,10 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      # For pages that fill in their prices with scripts; only opened when a plain fetch finds no numbers.
+      - name: Install a headless browser
+        run: npx playwright install --with-deps chromium
 
       # Variables, not secrets: none of these is sensitive. Only used when the key isn't synced as a repository secret.
       - name: Read the Claude API key from Infisical

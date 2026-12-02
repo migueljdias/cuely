@@ -60,7 +60,7 @@ export const COSTS: Record<string, ToolCost> = {
   // AI model APIs: 200M input + 25M output tokens a month
   "gemini-api": { monthly: 487.5, basis: "Gemini 3.8 Flash from January 1, 2027: 200M input × $1.50 + 25M output × $7.50 per million = $487.50 ($243.75 at the price through December 31, 2026). Use the paid tier for customer data." },
   "claude-api": { monthly: 650, basis: "Sonnet 5.5: 200M input × $2 + 25M output × $10 per million = $650. Haiku 5.5 for the same traffic: $20 + $12.50 = about $33." },
-  "openai-api": { monthly: 650, basis: "gpt-6.1-sol: 200M input × $2 + 25M output × $10 per million = $650. gpt-6-luna: about $33." },
+  "openai-api": { monthly: 650, basis: "gpt-6.2-sol: 200M input × $2 + 25M output × $10 per million = $650." },
   // Vector search
   pgvector: { monthly: 0, basis: "Included in your Postgres; ~50,000 chunks of 1,024-dim vectors is roughly 0.2 GB of storage." },
   pinecone: { monthly: 0, basis: "Starter covers 2 GB and 1M read units a month." },
