@@ -4,6 +4,14 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     },
+    "airtable": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "algolia": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "amazon-route-53": {
       "verifiedOn": "2026-12-02"
     },
@@ -16,6 +24,10 @@
     },
     "apns-direct": {
       "verifiedOn": "2026-12-02"
+    },
+    "appsheet": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "better-auth": {
       "verifiedOn": "2026-12-02",
@@ -39,12 +51,24 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     },
+    "cloudflare-durable-objects": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "cloudflare-kv": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "cloudflare-r2": {
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     },
     "cloudflare-workers": {
       "verifiedOn": "2026-12-02"
+    },
+    "contentful": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "doppler": {
       "verifiedOn": "2026-12-02",
@@ -53,10 +77,22 @@
     "expo-eas": {
       "verifiedOn": "2026-11-07"
     },
+    "expo-push": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "firebase": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "firebase-cloud-messaging": {
       "verifiedOn": "2026-12-02"
     },
     "gemini-api": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "glide": {
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     },
@@ -74,8 +110,16 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     },
+    "medusa": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "meilisearch": {
       "verifiedOn": "2026-12-02"
+    },
+    "native-toolchains": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "neon": {
       "verifiedOn": "2026-12-02",
@@ -97,6 +141,10 @@
     "paddle": {
       "verifiedOn": "2026-12-02"
     },
+    "payload": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "pgvector": {
       "verifiedOn": "2026-12-02"
     },
@@ -105,6 +153,10 @@
     },
     "plausible": {
       "verifiedOn": "2026-12-02"
+    },
+    "postgres-full-text": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "posthog": {
       "verifiedOn": "2026-12-02",
@@ -118,6 +170,10 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     },
+    "redis-cloud": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "render": {
       "verifiedOn": "2026-12-02"
     },
@@ -125,8 +181,16 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     },
+    "retool": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "revenuecat": {
       "verifiedOn": "2026-12-02"
+    },
+    "sanity": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
     },
     "sentry": {
       "verifiedOn": "2026-12-02",
@@ -137,6 +201,10 @@
       "askedOn": "2026-12-02"
     },
     "stripe": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "stripe-connect": {
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     },
@@ -152,6 +220,10 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     },
+    "telnyx": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "trigger-dev": {
       "verifiedOn": "2026-12-02"
     },
@@ -160,6 +232,18 @@
       "askedOn": "2026-12-02"
     },
     "turso": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "twilio": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "typesense": {
+      "verifiedOn": "2026-11-20",
+      "askedOn": "2026-12-02"
+    },
+    "upstash-qstash": {
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     },
@@ -174,11 +258,23 @@
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     },
+    "vercel-global-config": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
     "vercel-web-analytics": {
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     },
+    "vonage": {
+      "verifiedOn": "2026-11-20",
+      "askedOn": "2026-12-02"
+    },
     "workos-authkit": {
+      "verifiedOn": "2026-12-02",
+      "askedOn": "2026-12-02"
+    },
+    "xcode-cloud": {
       "verifiedOn": "2026-12-02",
       "askedOn": "2026-12-02"
     }
