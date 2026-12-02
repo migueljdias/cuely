@@ -1,6 +1,7 @@
 name: Pricing freshness
 
-# Reads every tool's pricing page once a week. For each page that changed, Claude
+# Reads every tool's pricing page daily. For each page that changed (or whose facts the diff
+# alone can't confirm, such as a page that only renders in a browser), Claude
 # re-reads the price and limit facts (on the project's own ANTHROPIC_API_KEY, read from
 # Infisical with a short-lived GitHub identity, so no key is stored in GitHub) and
 # the published checks in src/freshness/facts.ts decide what goes live. Nothing waits
@@ -46,7 +47,7 @@ jobs:
 
       # Variables, not secrets: none of these is sensitive. Set them under Settings, Secrets and variables, Actions, Variables.
       - name: Read the Claude API key from Infisical
-        if: (steps.read.outputs.changed == 'true' || inputs.recheck != '') && vars.INFISICAL_IDENTITY_ID != ''
+        if: (steps.read.outputs.changed == 'true' || steps.read.outputs.recheck == 'true' || inputs.recheck != '') && vars.INFISICAL_IDENTITY_ID != ''
         uses: Infisical/secrets-action@d2e351f16c6ca20d17c85e6c992e04bdeb64e87d # v1.0.18
         with:
           method: oidc
@@ -58,7 +59,7 @@ jobs:
 
       - name: Re-read the facts of the pages that changed
         id: facts
-        if: steps.read.outputs.changed == 'true' || inputs.recheck != ''
+        if: steps.read.outputs.changed == 'true' || steps.read.outputs.recheck == 'true' || inputs.recheck != ''
         env:
           # From Infisical when it is set up; a repository secret of the same name also works.
           ANTHROPIC_API_KEY: ${{ env.ANTHROPIC_API_KEY || secrets.ANTHROPIC_API_KEY }}

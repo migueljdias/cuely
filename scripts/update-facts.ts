@@ -10,7 +10,9 @@
  * Needs ANTHROPIC_API_KEY. Without it nothing is changed and the report says so.
  *
  * Usage: npx tsx scripts/update-facts.ts (--changes <file> | --only <slug,slug>) [--report <file>] [--dry-run]
- *   --changes  JSON written by check-pricing.ts --changes: [{ slug, added, removed }]
+ *   --changes  JSON written by check-pricing.ts --changes: [{ slug, added, removed, fetch? }]
+ *              fetch: true means the page couldn't be read without a browser, so Claude reads it
+ *              itself with the web fetch tool and quotes the lines it relied on.
  *   --only     check these tools against their last-read snapshot, whether or not the page changed
  */
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -20,7 +22,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { COST_PROFILE, tools } from "@/catalog";
 import { decide, factsOf, type FactsFile, type Proposal } from "@/freshness/facts";
-import type { PricingSnapshot } from "@/freshness/pricing";
+import { dollarAmounts, type PricingSnapshot } from "@/freshness/pricing";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const FILE = path.join(ROOT, "data", "facts.json");
@@ -41,8 +43,8 @@ if (!only && (!changesPath || !existsSync(changesPath))) {
   process.exit(2);
 }
 const changes = only
-  ? only.map((slug) => ({ slug, added: [] as string[], removed: [] as string[] }))
-  : (JSON.parse(readFileSync(changesPath!, "utf8")) as { slug: string; added: string[]; removed: string[] }[]);
+  ? only.map((slug) => ({ slug, added: [] as string[], removed: [] as string[], fetch: !existsSync(path.join(ROOT, "data", "pricing", `${slug}.json`)) }))
+  : (JSON.parse(readFileSync(changesPath!, "utf8")) as { slug: string; added: string[]; removed: string[]; fetch?: boolean }[]);
 
 const ProposalSchema = z.object({
   verdict: z.enum(["unchanged", "update", "unsure"]),
@@ -67,7 +69,62 @@ Rules for an update:
 - cost is the monthly cost at the usage profile given, with the arithmetic in "basis" in one line so someone can redo it for other numbers. Change it only when the price change moves it. "variable" is for fees that scale with revenue; null when there are none.
 - note is one sentence on what changed.`;
 
+const FetchedSchema = ProposalSchema.extend({
+  pageLines: z.array(z.string()),
+});
+
+const FETCH_NOTE = `The page's lines are not given: read the pricing page yourself with the web_fetch tool (it is the URL above). Then answer as usual, and in pageLines copy, character for character, every line of the page that states a price or a limit you relied on. If the page can't be fetched or doesn't show the plan the facts describe, answer "unsure".`;
+
 const client = new Anthropic();
+
+/** For pages a plain fetch can't read (they render in a browser): Claude fetches the page itself. */
+async function askFetching(tool: (typeof tools)[number]): Promise<{ proposal: Proposal; lines: string[] } | { refused: string }> {
+  const facts = factsOf(tool);
+  const messages: Anthropic.Beta.BetaMessageParam[] = [{
+    role: "user",
+    content: [
+      `Tool: ${tool.name} (${tool.category}). Pricing page: ${tool.pricingUrl}`,
+      `Usage profile for cost: ${tool.cost?.scale === "10_staff" ? `${COST_PROFILE.internalStaff} staff` : COST_PROFILE.text}`,
+      "",
+      "<current_facts>",
+      JSON.stringify(facts, null, 2),
+      "</current_facts>",
+      "",
+      FETCH_NOTE,
+    ].join("\n"),
+  }];
+  // A server-tool turn can pause; send it back so the server continues it.
+  for (let turn = 0; turn < 4; turn++) {
+    const response = await client.beta.messages.parse({
+      model: MODEL,
+      max_tokens: 16000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      tools: [{ type: "web_fetch_20260209", name: "web_fetch", max_uses: 3, allowed_domains: [new URL(tool.pricingUrl).hostname] }],
+      output_config: { effort: "high", format: zodOutputFormat(FetchedSchema) },
+      system: SYSTEM,
+      messages,
+    });
+    if (response.stop_reason === "pause_turn") {
+      messages.push({ role: "assistant", content: response.content });
+      continue;
+    }
+    if (response.stop_reason === "refusal") return { refused: "The model declined to read this page." };
+    if (response.stop_reason === "max_tokens" || !response.parsed_output) return { refused: "The model's answer was cut off or unreadable." };
+    const p = response.parsed_output;
+    return {
+      lines: p.pageLines,
+      proposal: {
+        verdict: p.verdict,
+        freeTier: p.freeTier,
+        paidStartsAt: p.paidStartsAt,
+        cost: p.cost ? { monthly: p.cost.monthly, basis: p.cost.basis, ...(p.cost.variable ? { variable: p.cost.variable } : {}) } : null,
+        note: p.note,
+      },
+    };
+  }
+  return { refused: "The page fetch kept pausing; tried again on the next run." };
+}
 
 async function ask(tool: (typeof tools)[number], lines: string[], added: string[], removed: string[]): Promise<Proposal | { refused: string }> {
   const facts = factsOf(tool);
@@ -127,13 +184,32 @@ if (changes.length === 0) {
   for (const change of changes) {
     const tool = tools.find((t) => t.slug === change.slug);
     const snapshotFile = path.join(ROOT, "data", "pricing", `${change.slug}.json`);
-    if (!tool || !existsSync(snapshotFile)) {
+    if (!tool || (!change.fetch && !existsSync(snapshotFile))) {
       held.push(`- \`${change.slug}\`: no such tool, or its pricing page has never been read.`);
       continue;
     }
-    const { lines } = JSON.parse(readFileSync(snapshotFile, "utf8")) as PricingSnapshot;
+    // Spaces out re-checks the page diff can't settle (src/freshness/facts.ts, dueForRecheck).
+    file.tools[tool.slug] = { ...(file.tools[tool.slug] ?? { verifiedOn: tool.verifiedOn }), askedOn: today };
     try {
-      const answer = await ask(tool, lines, change.added, change.removed);
+      let lines: string[];
+      let answer: Proposal | { refused: string };
+      if (change.fetch) {
+        const read = await askFetching(tool);
+        if ("refused" in read) {
+          answer = read;
+          lines = [];
+        } else {
+          ({ proposal: answer, lines } = read);
+          // Claude read the page itself, so the amounts the facts quote must be in the lines it copied.
+          const quoted = dollarAmounts([tool.freeTier, tool.paidStartsAt].filter(Boolean).join(" "));
+          const seen = new Set(dollarAmounts(lines.join(" ")));
+          const unseen = quoted.filter((a) => !seen.has(a));
+          if (answer.verdict === "unchanged" && unseen.length) answer = { refused: `Said unchanged, but the page lines it copied don't show ${unseen.join(", ")}.` };
+        }
+      } else {
+        lines = (JSON.parse(readFileSync(snapshotFile, "utf8")) as PricingSnapshot).lines;
+        answer = await ask(tool, lines, change.added, change.removed);
+      }
       if ("refused" in answer) {
         held.push(`- **${tool.name}** (${tool.pricingUrl}): ${answer.refused}`);
         continue;
