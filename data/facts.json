@@ -1,37 +1,37 @@
 {
   "tools": {
     "amazon-route-53": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "amazon-s3": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "apns-direct": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "cached-polling": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "claude-api": {
       "verifiedOn": "2026-11-25"
     },
     "clerk": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "cloudflare-workers": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "firebase-cloud-messaging": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "inngest": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "lemon-squeezy": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "meilisearch": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "neon": {
       "verifiedOn": "2026-11-30"
@@ -40,31 +40,31 @@
       "verifiedOn": "2026-11-30"
     },
     "netlify": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "onesignal": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "openai-api": {
       "verifiedOn": "2026-11-20"
     },
     "paddle": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "pgvector": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "pinecone": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "plausible": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "render": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "revenuecat": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "shopify": {
       "verifiedOn": "2026-11-30"
@@ -79,14 +79,14 @@
       "verifiedOn": "2026-11-30"
     },
     "trigger-dev": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     },
     "upstash-redis": {
-      "verifiedOn": "2026-12-01",
+      "verifiedOn": "2026-12-02",
       "paidStartsAt": "Pay as you go: $0.20 per 100K commands; storage $0.25 per GB with no free allowance on paid plans, counted on every replica; bandwidth free up to 200 GB a month, then $0.03/GB. Fixed 250 MB: $10/month with no per-command billing."
     },
     "vercel": {
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-02"
     }
   }
 }

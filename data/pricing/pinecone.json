@@ -1,13 +1,13 @@
 {
   "slug": "pinecone",
   "url": "https://www.pinecone.io/pricing/",
-  "readOn": "2026-11-24",
+  "readOn": "2026-12-02",
   "lines": [
     "$ 20 /month flat",
     "$ 50 /month min. usageYou'll be charged a minimum of $50/month. Once your usage exceeds this amount, you'll pay as you go.",
     "3 week trial includes $300 credits",
     "$ 500 /month min. usageYou'll be charged a minimum of $500/month. Once your usage exceeds this amount, you'll pay as you go.",
-    "99.95% Uptime SLA",
+    "99.95% Uptime SLA with annual commitment",
     "50K products",
     "~ 44K recommendations per day",
     "~ 2K product updates per day",
