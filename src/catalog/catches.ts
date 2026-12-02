@@ -9,6 +9,8 @@ export interface Catch {
   when: "mobile_paid" | "mobile" | "mobile_social_login" | "marketplace" | "in_person" | "ai" | "rag" | "usage_billing" | "internal" | "internal_workspace" | "realtime" | "game" | "health_data" | "sms";
   text: string;
   source: string;
+  /** Further pages the catch draws on (another vendor's price, a limits page); checked with the first. */
+  alsoFrom?: string[];
   verifiedOn: string;
   /**
    * Phone apps only: "native_ios" for an iPhone app in Swift with no Android build,
@@ -55,6 +57,7 @@ export const CATCHES: Catch[] = [
     when: "mobile",
     text: "Store accounts cost $99 a year for the Apple Developer Program and $25 once for Google Play.",
     source: "https://developer.apple.com/programs/",
+    alsoFrom: ["https://support.google.com/googleplay/android-developer/answer/6112435"],
     verifiedOn: V,
     platforms: "cross_platform",
   },
@@ -63,6 +66,7 @@ export const CATCHES: Catch[] = [
     when: "mobile",
     text: "Since April 28, 2026, App Store Connect only accepts builds made with Xcode 26 or later and the iOS 26 SDK, so a Swift app needs a current Mac and Xcode (or Xcode Cloud). The Apple Developer Program is $99 a year.",
     source: "https://developer.apple.com/news/upcoming-requirements/",
+    alsoFrom: ["https://developer.apple.com/programs/"],
     verifiedOn: "2026-11-18",
     platforms: "native_ios",
   },
@@ -90,7 +94,7 @@ export const CATCHES: Catch[] = [
   {
     id: "token-cost",
     when: "ai",
-    text: "Tokens are the bill that grows with users. At 50 questions per user a month, a mid-size model costs about $488 to $650 a month at 1,000 users and a small one (Haiku 5.5, gpt-6-luna) about $33. Send easy questions to the small model and cap usage per account.",
+    text: "Tokens are the bill that grows with users. At 50 questions per user a month (200M input and 25M output tokens at 1,000 users), Claude Sonnet 5.5 at $2 and $10 per million tokens costs about $650 a month, and Haiku 5.5 at $0.10 and $0.50 about $33. Send easy questions to the small model and cap usage per account.",
     source: "https://platform.claude.com/docs/en/about-claude/pricing",
     verifiedOn: V,
   },
@@ -154,7 +158,8 @@ export const CATCHES: Catch[] = [
     id: "sms-10dlc",
     when: "sms",
     text: "Texts to US phones from a normal 10-digit number must go through a registered A2P 10DLC campaign, or carriers block them. Register before launch: Twilio lists a $4.50 one-time brand fee (low volume), a $15 campaign vetting fee and $1.50 to $10 a month per campaign. Toll-free numbers need their own verification.",
-    source: "https://help.twilio.com/articles/1260803965530-What-pricing-and-fees-are-associated-with-the-A2P-10DLC-service-",
+    source: "https://www.twilio.com/en-us/sms/pricing/us",
+    alsoFrom: ["https://help.twilio.com/articles/1260803965530-What-pricing-and-fees-are-associated-with-the-A2P-10DLC-service-"],
     verifiedOn: "2026-11-20",
   },
   {

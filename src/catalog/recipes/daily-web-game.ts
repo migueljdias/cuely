@@ -245,6 +245,7 @@ export const dailyWebGame: Recipe = {
     {
       text: "Workers Free has a daily limit of 100,000 requests; past it Cloudflare returns error 1027 (or skips your Worker if the route fails open). Workers Paid is $5/month with 10M requests included, then $0.30 per million.",
       source: "https://developers.cloudflare.com/workers/platform/limits/",
+      alsoFrom: ["https://developers.cloudflare.com/workers/platform/pricing/"],
       verifiedOn: V,
     },
     {
@@ -260,6 +261,7 @@ export const dailyWebGame: Recipe = {
     {
       text: "Cloudflare KV allows 1 write per second to the same key, and changes can take 60 seconds or more to show in other locations, so it can't hold a live tally.",
       source: "https://developers.cloudflare.com/kv/concepts/how-kv-works/",
+      alsoFrom: ["https://developers.cloudflare.com/kv/platform/limits/"],
       verifiedOn: V,
     },
     {

@@ -56,6 +56,13 @@ describe("deciding on a catch", () => {
     expect(d.action).toBe("hold");
   });
 
+  it("accepts a short quote that is a number with its unit, and ignores spacing", () => {
+    const page = ["Per seat", "$125/ea", "0.7%"];
+    expect(decideCatch("Seats are $125 each", proposal({ quote: "$125 / ea" }), page, "h", TODAY).action).toBe("confirm");
+    expect(decideCatch("Billing adds 0.7%", proposal({ quote: "0.7%" }), page, "h", TODAY).action).toBe("confirm");
+    expect(decideCatch("x", proposal({ quote: "Per" }), page, "h", TODAY).action).toBe("hold");
+  });
+
   it("holds when the model can't tell", () => {
     expect(decideCatch(CATCH, proposal({ verdict: "unsure", note: "Page only partly read." }), PAGE, "h", TODAY)).toEqual({ action: "hold", why: "Page only partly read." });
   });

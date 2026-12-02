@@ -74,6 +74,8 @@ function readPage(url: string): Promise<Page> {
   return page;
 }
 
+const urlsOf = (c: { source: string; alsoFrom?: string[] }) => [c.source, ...(c.alsoFrom ?? [])];
+
 async function pool<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>): Promise<R[]> {
   const out: R[] = new Array(items.length);
   let next = 0;
@@ -115,12 +117,12 @@ For "holds" and "update", "quote" is one sentence or line from the page that sup
 
 const client = new Anthropic();
 
-const FETCH_NOTE = `The page text is not given: this page couldn't be read without a browser. Read the source page yourself with the web_fetch tool, then answer as usual, quoting the page. If it can't be fetched, answer "unsure".`;
+const FETCH_NOTE = `The page text is not given: a page couldn't be read without a browser. Read the source pages yourself with the web_fetch tool, then answer as usual, quoting the page. If it can't be fetched, answer "unsure".`;
 
 /** lines: the page as read here, or null when it couldn't be read and Claude fetches it itself. */
 async function ask(c: (typeof handCatches)[number], current: string, lines: string[] | null): Promise<CatchProposal | { refused: string }> {
   const prompt = [
-    `Shown in: ${c.where}. Source page: ${c.source}`,
+    `Shown in: ${c.where}. Source page${c.alsoFrom?.length ? "s" : ""}: ${urlsOf(c).join(", ")}`,
     "",
     "<catch>",
     current,
@@ -136,7 +138,7 @@ async function ask(c: (typeof handCatches)[number], current: string, lines: stri
       max_tokens: 16000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
-      ...(lines ? {} : { tools: [{ type: "web_fetch_20260209" as const, name: "web_fetch" as const, max_uses: 3, allowed_domains: [new URL(c.source).hostname] }] }),
+      ...(lines ? {} : { tools: [{ type: "web_fetch_20260209" as const, name: "web_fetch" as const, max_uses: 3, allowed_domains: [...new Set(urlsOf(c).map((u) => new URL(u).hostname))] }] }),
       output_config: { effort: "high", format: zodOutputFormat(ProposalSchema) },
       system: SYSTEM,
       messages,
@@ -164,17 +166,22 @@ const unread: string[] = [];
 const waiting: string[] = [];
 let stopModel: string | null = null;
 
-const pages = await pool([...new Set(handCatches.map((c) => c.source))], FETCHES, async (url) => [url, await readPage(url)] as const);
+const pages = await pool([...new Set(handCatches.flatMap(urlsOf))], FETCHES, async (url) => [url, await readPage(url)] as const);
 const pageBy = new Map(pages);
 
 // Catches whose relevant lines are unchanged are confirmed with no model call; the rest go to Claude.
 const toAsk: { c: (typeof handCatches)[number]; lines: string[] | null; relevant: string[]; hash: string }[] = [];
 for (const c of handCatches) {
-  const page = pageBy.get(c.source)!;
+  const read = urlsOf(c).map((url) => ({ url, page: pageBy.get(url)! }));
+  const failed = read.find((r) => !r.page.ok);
+  // Several pages are read as one text, each under its address, so the quote can come from any of them.
+  const page: Page = failed
+    ? failed.page
+    : { ok: true, lines: read.length === 1 ? (read[0].page as { lines: string[] }).lines : read.flatMap((r) => [`=== ${r.url} ===`, ...(r.page as { lines: string[] }).lines]) };
   if (!page.ok) {
     // Claude reads it with its own fetch tool; until that confirms it, the date stays as it was.
     if (dueToAsk(file.catches[c.key], today)) toAsk.push({ c, lines: null, relevant: [], hash: "" });
-    unread.push(`- ${c.where}: ${c.source} (${page.error})`);
+    unread.push(`- ${c.where}: ${failed!.url} (${page.error})`);
     continue;
   }
   const relevant = relevantLines(file.catches[c.key]?.text ?? c.text, page.lines);
@@ -221,6 +228,9 @@ if (toAsk.length && !hasKey) {
       if (decision.action === "publish") published.push(`- ${c.where}: ${answer.note}\n  Now: ${decision.update.text}`);
       else confirmedByModel.push(c.where);
     } catch (error) {
+      // The API failed, so the catch wasn't really asked: it goes again on the next run.
+      if (before) file.catches[c.key] = before;
+      else delete file.catches[c.key];
       if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError || error instanceof Anthropic.BadRequestError) {
         stopModel = `because the Claude API refused the request (${error.status}): ${error.message}`;
         held.push(`- ${c.where} (${c.source}): not checked, ${stopModel}`);

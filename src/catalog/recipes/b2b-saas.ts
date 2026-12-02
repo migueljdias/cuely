@@ -283,6 +283,7 @@ export const b2bSaas: Recipe = {
     {
       text: "Vercel's Hobby plan is for personal, non-commercial use; move to Pro ($20 a month per developer seat) before the first paying customer.",
       source: "https://vercel.com/pricing",
+      alsoFrom: ["https://vercel.com/docs/plans/hobby"],
       verifiedOn: "2026-11-07",
     },
     {

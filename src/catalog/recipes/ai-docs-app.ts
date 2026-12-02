@@ -269,7 +269,7 @@ export const aiDocsApp: Recipe = {
       verifiedOn: V,
     },
     {
-      text: "Gemini's free tier says content is used to improve Google's products; the paid tier says it isn't. Use paid tiers for customer documents.",
+      text: "Gemini's free tier says content is used to improve Google's products; the paid tier says it isn't, except the invite-only Contributor tier, where it is. Use standard paid tiers for customer documents.",
       source: "https://aistudio.google.com/docs/pricing",
       verifiedOn: V,
     },

@@ -120,7 +120,12 @@ export function decideCatch(current: string, proposal: CatchProposal, pageLines:
   if (proposal.verdict === "unsure") return { action: "hold", why: proposal.note || "The model couldn't tell from the page." };
   const page = norm(pageLines.join("\n"));
   const quote = norm(proposal.quote);
-  if (quote.length < MIN_CATCH_QUOTE || !page.includes(quote)) {
+  // A number with its unit ("0.7%", "$125 / ea") proves as much as a sentence; plain words need a sentence.
+  const longEnough = quote.length >= MIN_CATCH_QUOTE || (/\d/.test(quote) && quote.length >= 3);
+  if (!longEnough) return { action: "hold", why: `The supporting quote is too short to prove anything: "${proposal.quote}"` };
+  // Pages differ in spacing ("$125 / ea" vs "$125/ea" across tags), so spaces don't count.
+  const squash = (t: string) => t.replace(/\s+/g, "");
+  if (!squash(page).includes(squash(quote))) {
     return { action: "hold", why: `The supporting quote isn't on the page as read today: "${proposal.quote.slice(0, 160)}"` };
   }
   if (proposal.verdict === "holds") return { action: "confirm", update: { verifiedOn: today, lines: hash } };

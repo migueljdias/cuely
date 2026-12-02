@@ -329,7 +329,7 @@ export const nativeIosApp: Recipe = {
       verifiedOn: V,
     },
     {
-      text: "Every developer must declare an EU Digital Services Act trader status; apps without one were removed from the App Store in the EU from February 17, 2025, and traders' address, phone and email appear on the product page.",
+      text: "Every developer must declare an EU Digital Services Act trader status before the app can be offered in the EU, and traders' address, phone and email appear on the product page.",
       source: "https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements",
       verifiedOn: V,
     },
