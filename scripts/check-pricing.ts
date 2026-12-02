@@ -12,7 +12,10 @@
  *
  * Usage: npx tsx scripts/check-pricing.ts [--report <file>] [--changes <file>] [--only <slug,slug>] [--dry-run] [--html-dir <dir>]
  *
- * --changes writes the changed tools as JSON ([{ slug, added, removed }]) for scripts/update-facts.ts.
+ * --changes writes the tools Claude should re-read as JSON ([{ slug, added, removed, fetch? }]) for
+ * scripts/update-facts.ts: every page that changed, plus the ones whose
+ * facts the diff can't confirm: first read, quoting an amount the page lacks, saved after the facts
+ * were last checked, or not readable here at all (fetch: true, so Claude reads the page itself).
  *
  * --html-dir reads <dir>/<slug>.html when it exists instead of fetching, for pages
  * that only render in a browser (save the page there by hand or from a browser run).
@@ -20,7 +23,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { tools } from "@/catalog";
-import type { FactsFile } from "@/freshness/facts";
+import { dueForRecheck, type FactsFile } from "@/freshness/facts";
 import { MIN_READABLE_LINES, diffLines, missingAmounts, priceLines, type PricingSnapshot } from "@/freshness/pricing";
 
 const DIR = path.resolve(import.meta.dirname, "..", "data", "pricing");
@@ -39,6 +42,8 @@ const only = arg("--only")?.split(",").map((s) => s.trim()).filter(Boolean) ?? n
 const dryRun = process.argv.includes("--dry-run");
 const htmlDir = arg("--html-dir");
 const today = new Date().toISOString().slice(0, 10);
+
+const factsAtStart = JSON.parse(readFileSync(FACTS, "utf8")) as FactsFile;
 
 type Page = { ok: true; html: string } | { ok: false; error: string };
 
@@ -99,7 +104,10 @@ async function check(tool: (typeof tools)[number]): Promise<Result> {
   const moved = before?.url !== tool.pricingUrl;
   if (before && !moved && added.length === 0 && removed.length === 0) {
     // Only when the facts were checked on or after the day these lines were first read: a change held for a person stays unconfirmed.
-    const confirmed = missing.length === 0 && before.readOn <= tool.verifiedOn;
+    // An amount the quick check can't find on the page is fine once Claude last read these same lines and kept the facts
+    // (its latest ask ended in a confirm, so the verified date is on or after it).
+    const askedOn = factsAtStart.tools[tool.slug]?.askedOn;
+    const confirmed = before.readOn <= tool.verifiedOn && (missing.length === 0 || (!!askedOn && askedOn >= before.readOn && tool.verifiedOn >= askedOn));
     return { ...base, status: "unchanged", missing, confirmed };
   }
   if (!dryRun) {
@@ -167,10 +175,20 @@ const results = await pool(selected, CONCURRENCY, check);
 const report = render(results);
 console.log(report);
 if (reportPath) writeFileSync(reportPath, report);
+// Facts the diff can't confirm would otherwise keep their old date forever: send them to Claude.
+const asked = factsAtStart.tools;
+// Daily while Claude keeps confirming them, weekly after one is held (src/freshness/facts.ts, dueForRecheck).
+const recheck = results.filter((r) =>
+  (r.status === "new" || (r.status === "unchanged" && !r.confirmed) || r.status === "unreadable" || r.status === "error") &&
+  r.verifiedOn < today && dueForRecheck(asked[r.slug], today));
 if (changesPath) {
-  const changed = results.filter((r) => r.status === "changed").map(({ slug, added, removed }) => ({ slug, added, removed }));
+  const changed = [
+    ...results.filter((r) => r.status === "changed").map(({ slug, added, removed }) => ({ slug, added, removed })),
+    ...recheck.map(({ slug, status }) => ({ slug, added: [], removed: [], ...(status === "unreadable" || status === "error" ? { fetch: true } : {}) })),
+  ];
   writeFileSync(changesPath, `${JSON.stringify(changed, null, 2)}\n`);
 }
+if (recheck.length) console.log(`${recheck.length} tools whose facts the page diff can't confirm go to Claude for a re-check: ${recheck.map((r) => r.slug).join(", ")}.`);
 
 // Pages that still say what the facts say: the facts are verified as of today.
 let reconfirmed = false;
@@ -189,4 +207,4 @@ if (confirmedSlugs.length && !dryRun) {
 console.log(`${confirmedSlugs.length} unchanged pages still match the catalog's facts; their verified date is ${dryRun ? "left as it is (dry run)" : "now " + today}.`);
 
 const wrote = results.some((r) => r.status === "changed" || r.status === "new");
-if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `changed=${wrote && !dryRun}\nconfirmed=${reconfirmed}\n`);
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `changed=${wrote && !dryRun}\nconfirmed=${reconfirmed}\nrecheck=${recheck.length > 0 && !dryRun}\n`);

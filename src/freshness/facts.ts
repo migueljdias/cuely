@@ -19,6 +19,11 @@ export interface FactUpdate {
   cost?: Pick<ToolCost, "monthly" | "basis" | "variable">;
   /** Date the facts were last checked against the page (YYYY-MM-DD). */
   verifiedOn: string;
+  /**
+   * Date Claude was last asked to re-check facts the page diff alone couldn't confirm
+   * (see dueForRecheck). Only used to space those re-checks out.
+   */
+  askedOn?: string;
 }
 
 export interface FactsFile {
@@ -72,6 +77,23 @@ export function applyFacts<T extends Pick<Tool, "freeTier" | "paidStartsAt" | "c
     out.cost = kept;
   }
   return out;
+}
+
+/** When Claude's last re-check couldn't confirm a tool's facts, the next one waits this long. */
+export const RECHECK_EVERY_DAYS = 7;
+
+/**
+ * Whether a tool whose facts the daily diff can't confirm (its page couldn't be read
+ * here, quotes an amount the page seems to lack, or was first saved after the facts
+ * were last checked) should go to Claude today. Daily while Claude keeps confirming
+ * them, so their date stays current; weekly after a re-check that was held for a
+ * person, so a page that stays unclear costs one call a week.
+ */
+export function dueForRecheck(entry: Pick<FactUpdate, "askedOn" | "verifiedOn"> | undefined, today: string): boolean {
+  if (!entry?.askedOn) return true;
+  if (entry.askedOn >= today) return false;
+  if (entry.verifiedOn >= entry.askedOn) return true;
+  return (Date.parse(today) - Date.parse(entry.askedOn)) / 86_400_000 >= RECHECK_EVERY_DAYS;
 }
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);

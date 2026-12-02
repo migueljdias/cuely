@@ -15,7 +15,7 @@ Every price, limit and compliance statement in `src/catalog/tools.ts` has a sour
 3. Update `verifiedOn` to the day you read the page.
 4. Run `npm test`.
 
-Many facts are re-read automatically every day (`.github/workflows/pricing.yml`, `signals.yml`, `compliance.yml`), so a fix to a measured value may be overwritten by the next run; in that case, fix the reader in `src/freshness/` instead.
+Many facts are re-read automatically every day (`.github/workflows/pricing.yml`, `signals.yml`, `compliance.yml`, `catches.yml`), so a fix to a measured value may be overwritten by the next run; in that case, fix the reader in `src/freshness/` instead.
 
 ## Changing the engine
 

@@ -86,6 +86,7 @@ data/pricing/           Last-read price and limit lines per tool (written by `np
 data/facts.json         Price and limit facts re-read from changed pricing pages (written by `npm run update:facts`)
 data/compliance.json    What each vendor's pages say on BAAs, DPAs, EU regions and SOC 2 (written by `npm run collect:compliance`)
 data/compliance/        Last-read compliance lines per tool
+data/catches.json       Dates (and any updated wording) of catches re-checked against their pages (written by `npm run check:catches`)
 data/signals.json       Measured incidents, advisories and downloads per tool (written by `npm run collect:signals`)
 scripts/                e2e check, SQL generation, seeding a database, pricing check
 tests/                  Vitest: catalog integrity, engine, Postgres (PGlite), MCP over HTTP
@@ -121,7 +122,15 @@ Without `DATABASE_URL`, Cuely serves the bundled catalog from memory. With it, t
 
 The **Pricing freshness** workflow (`pricing.yml`) runs it every day, and calls Claude only for pages that changed since the last run. For each page that changed, `npm run update:facts` gives Claude the page's price lines next to the catalog's current wording and asks whether the facts still hold. It runs on the project's own `ANTHROPIC_API_KEY`, which the workflow reads from Infisical: the job signs in as a machine identity with GitHub's OIDC token, so no long-lived key is stored in GitHub. Set the repository variables `INFISICAL_IDENTITY_ID` and `INFISICAL_PROJECT_SLUG` (and `INFISICAL_ENV_SLUG` if the key isn't in `prod`, `INFISICAL_DOMAIN` for the EU or a self-hosted instance). Without a key, changed pages are only reported. A model proposes the wording, but the rule in `src/freshness/facts.ts` decides what is published: every dollar amount in the new wording must be on the page as read that day, and a monthly cost can't move by more than $50 or 3× in one step. Accepted changes are written to `data/facts.json`, which the catalog lays over the hand-written entry in `src/catalog`, and pushed to `main` once the typecheck and tests pass. A page that still says the same only gets a new `verifiedOn` date. Anything held back is filed as an issue for a person.
 
+Some facts the page diff alone can't confirm: a page first saved after the facts were last checked, a page that seems to lack an amount the catalog quotes, or a page a plain fetch can't read (it renders in a browser). Those go to Claude too, so no tool's date is stuck: for an unreadable page Claude reads it with its own web fetch tool and copies the price lines it relied on. They are re-checked daily while Claude keeps confirming them and weekly after one is held (`dueForRecheck` in `src/freshness/facts.ts`, with `askedOn` in `data/facts.json`).
+
 Options: `--only <slug,slug>`, `--dry-run` (write nothing), `--report <file>`, and `--html-dir <dir>` to read `<dir>/<slug>.html` in place of fetching, for pages that only render in a browser.
+
+## Catches and recipe dates that follow their pages
+
+Every catch (the warnings in `src/catalog/catches.ts` and in each recipe) cites a page. `npm run check:catches` reads each page and keeps the lines that look relevant to the catch (they share a number or several words with it). Same lines as when the catch was last confirmed: confirmed again with today's date, no model call. Changed, or never confirmed: Claude reads the page and says whether the catch still holds, quoting the page. The rule in `src/freshness/catches.ts` publishes a confirmation only when the quote is on the page as read that day, and new wording only when every number it adds is on the page too. Results go to `data/catches.json`, which the catalog lays over the hand-written catches. The **Catches** workflow (`catches.yml`) runs it every day after the other data jobs. Tests run with `CUELY_NO_CATCH_UPDATES=1`.
+
+A recipe's "checked" date is not typed by hand: it is the oldest date among its tools' facts and its catches (never older than the recipe's own hand check), so it moves forward as the daily jobs re-read those pages.
 
 ## Rankings that follow the data
 

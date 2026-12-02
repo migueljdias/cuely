@@ -20,13 +20,16 @@ import type { Recipe, Tool } from "./types";
 import { healthFrom, normsOf, outageRivals, type SignalsFile } from "@/freshness/health";
 import { applyFacts, type FactsFile } from "@/freshness/facts";
 import type { ComplianceFile } from "@/freshness/compliance";
+import { applyCatch, catchKey, checkedOn, type CatchesFile } from "@/freshness/catches";
+import { CATCHES as HAND_CATCHES, type Catch } from "./catches";
 import signalsJson from "../../data/signals.json";
 import complianceJson from "../../data/compliance.json";
 import factsJson from "../../data/facts.json";
+import catchesJson from "../../data/catches.json";
 
 export * from "./types";
 export { COST_PROFILE };
-export { CATCHES, type Catch } from "./catches";
+export type { Catch } from "./catches";
 
 /**
  * Measured signals, rewritten by the scheduled job (scripts/collect-signals.ts).
@@ -44,6 +47,12 @@ export const factUpdates: FactsFile = process.env.CUELY_NO_FACT_UPDATES === "1" 
  * What each vendor's pages say about BAAs, DPAs, EU regions and SOC 2, re-read by the
  * daily job (scripts/collect-compliance.ts). CUELY_NO_COMPLIANCE=1 leaves them out for tests.
  */
+/**
+ * Catches re-read against their source pages by the daily job (scripts/check-catches.ts).
+ * CUELY_NO_CATCH_UPDATES=1 leaves them out, so tests check the hand-written catalog.
+ */
+export const catchUpdates: CatchesFile = process.env.CUELY_NO_CATCH_UPDATES === "1" ? { catches: {} } : (catchesJson as CatchesFile);
+
 export const compliance: ComplianceFile = process.env.CUELY_NO_COMPLIANCE === "1" ? { tools: {} } : (complianceJson as ComplianceFile);
 
 /** Every tool, with its monthly cost at the published profile and its measured health attached. */
@@ -58,8 +67,31 @@ export const tools: Tool[] = allTools.map((t) => {
 });
 export { categories };
 
-/** Sorted by slug, the same order the Postgres repository returns. */
-export const recipes: Recipe[] = [b2bSaas, mobileSubscriptionApp, nativeIosApp, marketplace, aiDocsApp, internalTool, dailyWebGame, consumerWebApp, aiAgentApp, developerApi, onlineStore, browserExtension].sort((a, b) => a.slug.localeCompare(b.slug));
+/** Catches that apply to a whole kind of product, with the daily job's dates and wording laid over. */
+export const CATCHES: Catch[] = HAND_CATCHES.map((c) => applyCatch(c, catchUpdates.catches[catchKey("global", c.text, c.id)]));
+
+const handRecipes: Recipe[] = [b2bSaas, mobileSubscriptionApp, nativeIosApp, marketplace, aiDocsApp, internalTool, dailyWebGame, consumerWebApp, aiAgentApp, developerApi, onlineStore, browserExtension];
+
+/** Every catch as written by hand, with the key the daily job stores it under (scripts/check-catches.ts). */
+export const handCatches: { key: string; where: string; text: string; source: string; verifiedOn: string }[] = [
+  ...HAND_CATCHES.map((c) => ({ key: catchKey("global", c.text, c.id), where: `catch ${c.id}`, text: c.text, source: c.source, verifiedOn: c.verifiedOn })),
+  ...handRecipes.flatMap((r) => (r.catches ?? []).map((c) => ({ key: catchKey(r.slug, c.text), where: `recipe ${r.slug}`, ...c }))),
+];
+
+const toolDates = new Map(tools.map((t) => [t.slug, t.verifiedOn]));
+
+/**
+ * Sorted by slug, the same order the Postgres repository returns. A recipe's checked
+ * date follows the facts it shows: the oldest date among its tools' facts and its
+ * catches, so it moves forward on its own as the daily jobs re-read those pages.
+ */
+export const recipes: Recipe[] = handRecipes
+  .map((r) => {
+    const catches = r.catches?.map((c) => applyCatch(c, catchUpdates.catches[catchKey(r.slug, c.text)]));
+    const parts = [...r.stack.map((s) => toolDates.get(s.tool)).filter((d): d is string => !!d), ...(catches ?? []).map((c) => c.verifiedOn)];
+    return { ...r, ...(catches ? { catches } : {}), verifiedOn: checkedOn(r.verifiedOn, parts) };
+  })
+  .sort((a, b) => a.slug.localeCompare(b.slug));
 
 /** One statement every answer carries, so agents can repeat it to users. */
 export const POLICY =

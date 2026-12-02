@@ -17,6 +17,7 @@
     "collect:signals": "tsx scripts/collect-signals.ts",
     "update:facts": "tsx scripts/update-facts.ts",
     "collect:compliance": "tsx scripts/collect-compliance.ts",
+    "check:catches": "tsx scripts/check-catches.ts",
     "typecheck": "tsc --noEmit",
     "vercel-build": "tsx scripts/seed.ts --production-only && next build"
   },
