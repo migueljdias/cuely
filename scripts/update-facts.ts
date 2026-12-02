@@ -189,7 +189,8 @@ if (changes.length === 0) {
       continue;
     }
     // Spaces out re-checks the page diff can't settle (src/freshness/facts.ts, dueForRecheck).
-    file.tools[tool.slug] = { ...(file.tools[tool.slug] ?? { verifiedOn: tool.verifiedOn }), askedOn: today };
+    const prev = file.tools[tool.slug];
+    file.tools[tool.slug] = { ...(prev ?? { verifiedOn: tool.verifiedOn }), askedOn: today };
     try {
       let lines: string[];
       let answer: Proposal | { refused: string };
@@ -223,6 +224,9 @@ if (changes.length === 0) {
       if (decision.action === "publish") published.push(`- **${tool.name}**: ${answer.note}`);
       else confirmed.push(tool.name);
     } catch (error) {
+      // The API failed, so the tool wasn't really asked: it goes again on the next run.
+      if (prev) file.tools[tool.slug] = prev;
+      else delete file.tools[tool.slug];
       // Credentials or a bad request won't fix themselves on the next tool: stop. Anything else, hold this tool and go on.
       if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError || error instanceof Anthropic.BadRequestError) {
         held.push(`- The Claude API refused the request (${error.status}): ${error.message}. No further tools were checked.`);

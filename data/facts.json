@@ -51,8 +51,7 @@
       "askedOn": "2026-12-02"
     },
     "expo-eas": {
-      "verifiedOn": "2026-11-07",
-      "askedOn": "2026-12-02"
+      "verifiedOn": "2026-11-07"
     },
     "firebase-cloud-messaging": {
       "verifiedOn": "2026-12-02"
@@ -93,8 +92,7 @@
       "verifiedOn": "2026-12-02"
     },
     "openai-api": {
-      "verifiedOn": "2026-11-20",
-      "askedOn": "2026-12-02"
+      "verifiedOn": "2026-11-20"
     },
     "paddle": {
       "verifiedOn": "2026-12-02"

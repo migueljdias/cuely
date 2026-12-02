@@ -252,6 +252,7 @@ export const aiAgentApp: Recipe = {
     {
       text: "Free job plans cap agents early: Inngest Free allows 5 concurrent steps, and Trigger.dev Free stops running tasks once its $5 monthly credit is used.",
       source: "https://www.inngest.com/pricing",
+      alsoFrom: ["https://trigger.dev/pricing"],
       verifiedOn: V,
     },
     {

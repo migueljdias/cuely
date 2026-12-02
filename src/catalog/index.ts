@@ -73,8 +73,8 @@ export const CATCHES: Catch[] = HAND_CATCHES.map((c) => applyCatch(c, catchUpdat
 const handRecipes: Recipe[] = [b2bSaas, mobileSubscriptionApp, nativeIosApp, marketplace, aiDocsApp, internalTool, dailyWebGame, consumerWebApp, aiAgentApp, developerApi, onlineStore, browserExtension];
 
 /** Every catch as written by hand, with the key the daily job stores it under (scripts/check-catches.ts). */
-export const handCatches: { key: string; where: string; text: string; source: string; verifiedOn: string }[] = [
-  ...HAND_CATCHES.map((c) => ({ key: catchKey("global", c.text, c.id), where: `catch ${c.id}`, text: c.text, source: c.source, verifiedOn: c.verifiedOn })),
+export const handCatches: { key: string; where: string; text: string; source: string; alsoFrom?: string[]; verifiedOn: string }[] = [
+  ...HAND_CATCHES.map((c) => ({ key: catchKey("global", c.text, c.id), where: `catch ${c.id}`, text: c.text, source: c.source, alsoFrom: c.alsoFrom, verifiedOn: c.verifiedOn })),
   ...handRecipes.flatMap((r) => (r.catches ?? []).map((c) => ({ key: catchKey(r.slug, c.text), where: `recipe ${r.slug}`, ...c }))),
 ];
 

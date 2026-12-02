@@ -331,6 +331,7 @@ export const mobileSubscriptionApp: Recipe = {
     {
       text: "Store fees: Apple takes 15% under the Small Business Program (up to $1M in proceeds the prior year); otherwise you keep 70% in a subscriber's first year and 85% after a year of paid service. Google Play takes 10% plus a 5% billing fee on auto-renewing subscriptions for the first $1M in the US, EEA, UK, Australia and Japan.",
       source: "https://developer.apple.com/app-store/subscriptions/",
+      alsoFrom: ["https://developer.apple.com/app-store/small-business-program/", "https://support.google.com/googleplay/android-developer/answer/112622"],
       verifiedOn: V,
     },
     {

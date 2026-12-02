@@ -191,6 +191,8 @@ export interface RecipeStep {
 export interface RecipeCatch {
   text: string;
   source: string;
+  /** Further pages the catch draws on (another vendor's price, a limits page); checked with the first. */
+  alsoFrom?: string[];
   /** Date the fact was read from the source (YYYY-MM-DD). */
   verifiedOn: string;
 }
