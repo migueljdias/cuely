@@ -21,7 +21,7 @@
           "source": "https://ably.com/security-and-compliance"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "airtable": {
       "facts": {
@@ -44,7 +44,7 @@
           "source": "https://www.airtable.com/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "algolia": {
       "facts": {
@@ -67,7 +67,7 @@
           "source": "https://www.algolia.com/policies/security-measures"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "amazon-s3": {
       "facts": {
@@ -84,7 +84,7 @@
           "source": "https://aws.amazon.com/compliance/soc-faqs/"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "amazon-ses": {
       "facts": {
@@ -101,7 +101,7 @@
           "source": "https://aws.amazon.com/compliance/soc-faqs/"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "better-stack": {
       "facts": {
@@ -130,7 +130,7 @@
           "source": "https://betterstack.com/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "claude-api": {
       "facts": {
@@ -147,7 +147,7 @@
           "source": "https://www.anthropic.com/legal/data-processing-addendum"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "clerk": {
       "facts": {
@@ -164,7 +164,7 @@
           "source": "https://clerk.com/legal/dpa"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "cloudflare-durable-objects": {
       "facts": {
@@ -187,7 +187,7 @@
           "source": "https://www.cloudflare.com/cloudflare-customer-dpa/"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "cloudflare-kv": {
       "facts": {
@@ -204,7 +204,7 @@
           "source": "https://www.cloudflare.com/cloudflare-customer-dpa/"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "cloudflare-r2": {
       "facts": {
@@ -227,7 +227,7 @@
           "source": "https://www.cloudflare.com/cloudflare-customer-dpa/"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "cloudflare-workers": {
       "facts": {
@@ -244,7 +244,7 @@
           "source": "https://www.cloudflare.com/cloudflare-customer-dpa/"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "firebase": {
       "facts": {
@@ -255,7 +255,7 @@
           "source": "https://firebase.google.com/support/privacy"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "glide": {
       "facts": {
@@ -266,7 +266,7 @@
           "source": "https://www.glideapps.com/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "inngest": {
       "facts": {
@@ -289,7 +289,7 @@
           "source": "https://www.inngest.com/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "liveblocks": {
       "facts": {
@@ -300,7 +300,7 @@
           "source": "https://liveblocks.io/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "meilisearch": {
       "facts": {
@@ -323,7 +323,7 @@
           "source": "https://www.meilisearch.com/eu"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "neon": {
       "facts": {
@@ -352,7 +352,7 @@
           "source": "https://neon.com/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "neon-auth": {
       "facts": {
@@ -381,7 +381,7 @@
           "source": "https://neon.com/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "netlify": {
       "facts": {
@@ -398,7 +398,7 @@
           "source": "https://www.netlify.com/security/"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "openai-api": {
       "facts": {
@@ -409,7 +409,7 @@
           "source": "https://platform.openai.com/docs/guides/your-data"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "pinecone": {
       "facts": {
@@ -426,7 +426,7 @@
           "source": "https://www.pinecone.io/security/"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "plausible": {
       "facts": {
@@ -443,7 +443,7 @@
           "source": "https://plausible.io/data-policy"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "posthog": {
       "facts": {
@@ -466,7 +466,7 @@
           "source": "https://posthog.com/docs/privacy/gdpr-compliance"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "postmark": {
       "facts": {
@@ -506,7 +506,7 @@
           "source": "https://redis.io/trust/"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "render": {
       "facts": {
@@ -529,7 +529,7 @@
           "source": "https://render.com/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "resend": {
       "facts": {
@@ -558,7 +558,7 @@
           "source": "https://resend.com/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "retool": {
       "facts": {
@@ -575,7 +575,7 @@
           "source": "https://retool.com/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "sentry": {
       "facts": {
@@ -598,7 +598,7 @@
           "source": "https://sentry.io/security/"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "supabase": {
       "facts": {
@@ -627,7 +627,7 @@
           "source": "https://supabase.com/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "supabase-auth": {
       "facts": {
@@ -656,7 +656,7 @@
           "source": "https://supabase.com/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "supabase-realtime": {
       "facts": {
@@ -679,7 +679,7 @@
           "source": "https://supabase.com/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "telnyx": {
       "facts": {
@@ -702,7 +702,7 @@
           "source": "https://telnyx.com/data-privacy"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "trigger-dev": {
       "facts": {
@@ -725,7 +725,7 @@
           "source": "https://trigger.dev/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "turbopuffer": {
       "facts": {
@@ -754,7 +754,7 @@
           "source": "https://turbopuffer.com/docs/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "twilio": {
       "facts": {
@@ -765,7 +765,7 @@
           "source": "https://www.twilio.com/en-us/hipaa"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "typesense": {
       "facts": {
@@ -794,7 +794,7 @@
           "source": "https://cloud.typesense.org/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "upstash-qstash": {
       "facts": {
@@ -811,7 +811,7 @@
           "source": "https://upstash.com/docs/common/help/compliance"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "upstash-redis": {
       "facts": {
@@ -834,19 +834,19 @@
           "source": "https://upstash.com/docs/common/help/compliance"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "vercel": {
       "facts": {
         "baa": {
           "answer": "plan",
-          "detail": "BAA is for eligible Pro customers as a paid add-on bought in Billing settings, or Enterprise customers on request.",
-          "quote": "Signing Business Associate Agreements (BAAs) with eligible Pro and Enterprise customers",
+          "detail": "BAAs are signed for eligible Pro teams as a paid add-on in Billing settings, and for Enterprise teams on request.",
+          "quote": "Pro teams can purchase the HIPAA BAA add-on from their team's Billing settings. Enterprise teams can contact us to request a BAA or add Secure Compute to their plan.",
           "source": "https://vercel.com/docs/security/compliance"
         },
         "dpa": {
           "answer": "plan",
-          "detail": "The published Data Processing Addendum is part of the Enterprise terms, covering services on an Enterprise plan.",
+          "detail": "The published DPA forms part of the Enterprise terms or another executed agreement for Enterprise-plan services.",
           "quote": "This Data Processing Addendum (\"Addendum\") forms part of Vercel Enterprise Terms and Conditions or other agreement executed between Vercel and Customer for Vercel's provision of Services on an Enterprise plan",
           "source": "https://vercel.com/legal/dpa"
         },
@@ -857,19 +857,19 @@
           "source": "https://vercel.com/docs/security/compliance"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "vercel-blob": {
       "facts": {
         "baa": {
           "answer": "plan",
-          "detail": "Vercel signs BAAs only with eligible Pro (as a paid HIPAA BAA add-on) and Enterprise customers; the lines do not say whether Blob is covered.",
+          "detail": "Vercel signs BAAs only with eligible Pro customers (as a paid HIPAA BAA add-on in Billing settings) and Enterprise customers (on request).",
           "quote": "Signing Business Associate Agreements (BAAs) with eligible Pro and Enterprise customers",
           "source": "https://vercel.com/docs/security/compliance"
         },
         "dpa": {
           "answer": "plan",
-          "detail": "The published Data Processing Addendum forms part of the Enterprise terms and covers services on an Enterprise plan.",
+          "detail": "The published Data Processing Addendum forms part of Vercel's Enterprise terms, covering Services on an Enterprise plan.",
           "quote": "This Data Processing Addendum (\"Addendum\") forms part of Vercel Enterprise Terms and Conditions or other agreement executed between Vercel and Customer for Vercel's provision of Services on an Enterprise plan",
           "source": "https://vercel.com/legal/dpa"
         },
@@ -880,53 +880,53 @@
           "source": "https://vercel.com/docs/security/compliance"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "vercel-global-config": {
       "facts": {
         "baa": {
           "answer": "plan",
-          "detail": "BAAs are signed only with eligible Pro (paid HIPAA BAA add-on in Billing settings) and Enterprise (on request) customers; the pages do not say whether Global Config/Edge Config is covered.",
-          "quote": "Signing Business Associate Agreements (BAAs) with eligible Pro and Enterprise customers",
+          "detail": "Vercel signs BAAs with eligible customers: Pro teams buy the HIPAA BAA add-on in Billing settings, and Enterprise teams request it from Vercel; the lines do not say whether Global Config is covered.",
+          "quote": "Pro teams can purchase the HIPAA BAA add-on from their team's Billing settings. Enterprise teams can contact us to request a BAA or add Secure Compute to their plan.",
           "source": "https://vercel.com/docs/security/compliance"
         },
         "dpa": {
           "answer": "plan",
-          "detail": "The published DPA is part of the Enterprise Terms or another executed agreement for Services on an Enterprise plan.",
+          "detail": "The published Data Processing Addendum is part of the Enterprise terms, so it applies to Enterprise plan customers.",
           "quote": "This Data Processing Addendum (\"Addendum\") forms part of Vercel Enterprise Terms and Conditions or other agreement executed between Vercel and Customer for Vercel's provision of Services on an Enterprise plan",
           "source": "https://vercel.com/legal/dpa"
         },
         "soc2": {
           "answer": "yes",
-          "detail": "Vercel-wide SOC 2 Type 2 attestation covering Security, Confidentiality and Availability.",
+          "detail": "Vercel has a SOC 2 Type 2 attestation covering Security, Confidentiality and Availability.",
           "quote": "Vercel has a SOC 2 Type 2 attestation for Security, Confidentiality, and Availability.",
           "source": "https://vercel.com/docs/security/compliance"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "vercel-web-analytics": {
       "facts": {
         "baa": {
           "answer": "plan",
-          "detail": "Vercel signs BAAs only with eligible Pro (paid HIPAA BAA add-on) and Enterprise customers; the statement is platform-wide and does not name Web Analytics specifically.",
-          "quote": "Signing Business Associate Agreements (BAAs) with eligible Pro and Enterprise customers",
+          "detail": "Vercel signs BAAs only with eligible Pro teams (as a paid HIPAA BAA add-on) and Enterprise teams (on request); the lines don't say whether Web Analytics is covered.",
+          "quote": "Pro teams can purchase the HIPAA BAA add-on from their team's Billing settings. Enterprise teams can contact us to request a BAA",
           "source": "https://vercel.com/docs/security/compliance"
         },
         "dpa": {
           "answer": "plan",
-          "detail": "The published Data Processing Addendum is framed as part of Vercel's Enterprise Terms or an agreement for services on an Enterprise plan.",
+          "detail": "The published Data Processing Addendum is part of the Enterprise terms, for services on an Enterprise plan.",
           "quote": "This Data Processing Addendum (\"Addendum\") forms part of Vercel Enterprise Terms and Conditions or other agreement executed between Vercel and Customer for Vercel's provision of Services on an Enterprise plan",
           "source": "https://vercel.com/legal/dpa"
         },
         "soc2": {
           "answer": "yes",
-          "detail": "Vercel has a SOC 2 Type 2 attestation covering Security, Confidentiality, and Availability.",
+          "detail": "Vercel has a SOC 2 Type 2 attestation covering Security, Confidentiality and Availability.",
           "quote": "Vercel has a SOC 2 Type 2 attestation for Security, Confidentiality, and Availability.",
           "source": "https://vercel.com/docs/security/compliance"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     },
     "workos-authkit": {
       "facts": {
@@ -949,7 +949,7 @@
           "source": "https://workos.com/security"
         }
       },
-      "readOn": "2026-12-01"
+      "readOn": "2026-12-02"
     }
   }
 }

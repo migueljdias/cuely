@@ -1,6 +1,6 @@
 {
   "slug": "vercel-web-analytics",
-  "readOn": "2026-11-17",
+  "readOn": "2026-12-02",
   "pages": [
     {
       "url": "https://vercel.com/security",
@@ -55,8 +55,7 @@
       "url": "https://vercel.com/legal/dpa",
       "lines": [
         "Data Processing Addendum",
-        "Subprocessors",
-        "EEA",
+        "Business Associate Agreement",
         "This Data Processing Addendum (\"Addendum\") forms part of Vercel Enterprise Terms and Conditions or other agreement executed between Vercel and Customer for Vercel's provision of Services on an Enterprise plan (the \"Agreement\") as of the effective date of such Agreement (\"Effective Date\") and is by and between Vercel Inc., a Delaware corporation (\"Vercel\"), and the Customer that executed the Agreem",
         "\"Applicable Data Protection Laws\" means all applicable privacy and data protection laws and regulations and in each case, as amended, superseded, or replaced from time to time, including, without limitation, the EU General Data Protection Regulation (EU) 2016/679 (\"GDPR\"); the United Kingdom Data Protection Act 2018; the California Consumer Privacy Act of 2018 (\"CCPA\"); the Canadian Personal Infor",
         "\"Security Incident\" means any confirmed unauthorized or unlawful breach of security that leads to the accidental or unlawful destruction, loss, alteration, unauthorized disclosure of or access to Customer Data Processed by Vercel and/or its Subprocessors in connection with the provision of Services. Security Incidents do not include unsuccessful attempts or activities that do not compromise the se",
@@ -82,8 +81,8 @@
         "For data transfers from the EEA, the UK, and Switzerland that are subject to the Standard Contractual Clauses, the Standard Contractual Clauses will apply in the following manner:",
         "ii. In Clause 9, Option 2 will apply, and the time period for prior notice of Subprocessor changes will be as set forth in Section 7 (Subprocessing) of this Addendum;",
         "v. In Clause 18(b), disputes will be resolved before the courts of Ireland;",
-        "For transfers to Subprocessors, the subject matter, nature, and duration of the processing is outlined at https://security.vercel.com.",
-        "Copy link to heading2. EEA",
+        "For transfers to Subprocessors, the subject matter, nature, and duration of the",
+        "2. EEA",
         "The definition of \"Applicable Data Protection Laws\" includes the General Data Protection Regulation (EU 2016/679) (\"GDPR\").",
         "When Vercel engages a Subprocessor under Section 7 (Subprocessing), it will:",
         "require any appointed Subprocessor to protect Customer Data to the standard required by Applicable Data Protection Laws, such as including the same data protection obligations referred to in Article 28(3) of the GDPR, in particular providing sufficient guarantees to implement appropriate technical and organizational measures in such a manner that the processing will meet the requirements of the GD",
@@ -93,18 +92,19 @@
         "require any appointed Subprocessor to agree in writing to only process data in a country that the European Union has declared to have an \"adequate\" level of protection; or to only process data on terms equivalent to the Standard Contractual Clauses and the UK IDTA.",
         "Vercel's Subprocessors, as described in this Addendum, are third parties under the PIPEDA, with whom Vercel has entered into a written contract that includes terms substantially similar to this Addendum. Vercel has conducted appropriate due diligence on its Subprocessors.",
         "Addendum EU SCCs",
-        "The Approved EU SCCs, including the Appendix Information and with only the following modules, clauses or optional provisions of the Approved EU SCCs brought into effect for the purposes of this Addendum: See Schedule 3, Section 3",
+        "The Approved EU SCCs, including the Appendix Information and with only",
+        "the following modules, clauses or optional provisions of the Approved EU",
         "\"Appendix Information\" means the information which must be provided for the selected modules as set out in the Appendix of the Approved EU SCCs (other than the Parties), and which for this Addendum is set out in:",
         "2. Although Annex 1A and Clause 7 of the Approved EU SCCs require signature by the Parties, for the purpose of making Restricted Transfers, the Parties may enter into this Addendum in any way that makes them legally binding on the Parties and allows data subjects to enforce their rights as set out in this Addendum. Entering into this Addendum will have the same effect as signing the Approved EU SC",
         "3. Where this Addendum uses terms that are defined in the Approved EU SCCs those terms shall have the same meaning as in the Approved EU SCCs. In addition, the following terms have the following meanings:",
-        "This International Data Transfer Addendum which is made up of this Addendum incorporating the Addendum EU SCCs.",
-        "The version(s) of the Approved EU SCCs which this Addendum is appended to, as set out in Table 2, including the Appendix Information.",
-        "The standard of protection over the personal data and of data subjects' rights, which is required by UK Data Protection Laws when you are making a Restricted Transfer relying on standard data protection clauses under Article 46(2)(d) UK GDPR.",
+        "Addendum incorporating the Addendum EU SCCs.",
+        "The version(s) of the Approved EU SCCs which this Addendum is",
+        "protection clauses under Article 46(2)(d) UK GDPR.",
         "Approved EU SCCs",
-        "The Standard Contractual Clauses set out in the Annex of Commission Implementing Decision (EU) 2021/914 of 4 June 2021.",
+        "Implementing Decision (EU) 2021/914 of 4 June 2021.",
         "A transfer which is covered by Chapter V of the UK GDPR.",
         "The United Kingdom of Great Britain and Northern Ireland.",
-        "All laws relating to data protection, the processing of personal data, privacy and/or electronic communications in force from time to time in the UK, including the UK GDPR and the Data Protection Act 2018.",
+        "time in the UK, including the UK GDPR and the Data Protection Act",
         "UK GDPR",
         "5. If the provisions included in the Addendum EU SCCs amend the Approved SCCs in any way which is not permitted under the Approved EU SCCs or the Approved Addendum, such amendment(s) will not be incorporated in this Addendum and the equivalent provision of the Approved EU SCCs will take their place.",
         "9. Although Clause 5 of the Approved EU SCCs sets out that the Approved EU SCCs prevail over all related agreements between the parties, the parties agree that, for Restricted Transfers, the hierarchy in Section 10 will prevail.",
@@ -124,8 +124,7 @@
         "References to Regulation (EU) 2018/1725 are removed;",
         "References to the \"European Union\", \"Union\", \"EU\", \"EU Member State\", \"Member State\" and \"EU or Member State\" are all replaced with the \"UK\";",
         "The footnotes to the Approved EU SCCs do not form part of the Addendum, except for footnotes 8, 9, 10 and 11.",
-        "16. The Parties may agree to change Clauses 17 and/or 18 of the Addendum EU SCCs to refer to the laws and/or courts of Scotland or Northern Ireland.",
-        "DPA"
+        "16. The Parties may agree to change Clauses 17 and/or 18 of the Addendum EU SCCs to refer to the laws and/or courts of Scotland or Northern Ireland."
       ]
     }
   ]
