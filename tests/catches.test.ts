@@ -75,6 +75,9 @@ describe("spacing out model calls", () => {
     expect(dueToAsk({ verifiedOn: "2026-11-07", askedOn: "2026-12-01" }, TODAY)).toBe(false);
     expect(dueToAsk({ verifiedOn: "2026-11-07", askedOn: "2026-11-25" }, TODAY)).toBe(true);
     expect(dueToAsk({ verifiedOn: TODAY, askedOn: TODAY }, TODAY)).toBe(false);
+    // A held catch whose wording or pages changed is asked again at once.
+    expect(dueToAsk({ verifiedOn: "2026-11-07", askedOn: TODAY, askedWith: "a" }, TODAY, "b")).toBe(true);
+    expect(dueToAsk({ verifiedOn: "2026-11-07", askedOn: TODAY, askedWith: "a" }, TODAY, "a")).toBe(false);
     expect(dueForRecheck({ verifiedOn: "2026-11-06", askedOn: "2026-11-30" }, TODAY)).toBe(false);
     expect(dueForRecheck({ verifiedOn: "2026-12-01", askedOn: "2026-12-01" }, TODAY)).toBe(true);
     expect(dueForRecheck(undefined, TODAY)).toBe(true);
