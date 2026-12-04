@@ -21,7 +21,7 @@
           "source": "https://ably.com/security-and-compliance"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "airtable": {
       "facts": {
@@ -44,7 +44,7 @@
           "source": "https://www.airtable.com/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "algolia": {
       "facts": {
@@ -67,7 +67,7 @@
           "source": "https://www.algolia.com/policies/security-measures"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "amazon-s3": {
       "facts": {
@@ -84,7 +84,7 @@
           "source": "https://aws.amazon.com/compliance/soc-faqs/"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "amazon-ses": {
       "facts": {
@@ -101,7 +101,7 @@
           "source": "https://aws.amazon.com/compliance/soc-faqs/"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "better-stack": {
       "facts": {
@@ -130,7 +130,7 @@
           "source": "https://betterstack.com/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "claude-api": {
       "facts": {
@@ -164,7 +164,7 @@
           "source": "https://clerk.com/legal/dpa"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "cloudflare-durable-objects": {
       "facts": {
@@ -187,7 +187,7 @@
           "source": "https://www.cloudflare.com/cloudflare-customer-dpa/"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "cloudflare-kv": {
       "facts": {
@@ -204,7 +204,7 @@
           "source": "https://www.cloudflare.com/cloudflare-customer-dpa/"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "cloudflare-r2": {
       "facts": {
@@ -227,7 +227,7 @@
           "source": "https://www.cloudflare.com/cloudflare-customer-dpa/"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "cloudflare-workers": {
       "facts": {
@@ -244,7 +244,7 @@
           "source": "https://www.cloudflare.com/cloudflare-customer-dpa/"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "firebase": {
       "facts": {
@@ -255,7 +255,7 @@
           "source": "https://firebase.google.com/support/privacy"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "glide": {
       "facts": {
@@ -289,7 +289,7 @@
           "source": "https://www.inngest.com/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "liveblocks": {
       "facts": {
@@ -300,7 +300,7 @@
           "source": "https://liveblocks.io/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "meilisearch": {
       "facts": {
@@ -323,7 +323,7 @@
           "source": "https://www.meilisearch.com/eu"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "neon": {
       "facts": {
@@ -352,7 +352,7 @@
           "source": "https://neon.com/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "neon-auth": {
       "facts": {
@@ -381,7 +381,7 @@
           "source": "https://neon.com/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "netlify": {
       "facts": {
@@ -398,7 +398,7 @@
           "source": "https://www.netlify.com/security/"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "openai-api": {
       "facts": {
@@ -409,7 +409,7 @@
           "source": "https://platform.openai.com/docs/guides/your-data"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "pinecone": {
       "facts": {
@@ -426,7 +426,7 @@
           "source": "https://www.pinecone.io/security/"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "plausible": {
       "facts": {
@@ -443,7 +443,7 @@
           "source": "https://plausible.io/data-policy"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "posthog": {
       "facts": {
@@ -466,7 +466,7 @@
           "source": "https://posthog.com/docs/privacy/gdpr-compliance"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "postmark": {
       "facts": {
@@ -489,7 +489,7 @@
           "source": "https://postmarkapp.com/eu-privacy"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "redis-cloud": {
       "facts": {
@@ -506,7 +506,7 @@
           "source": "https://redis.io/trust/"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "render": {
       "facts": {
@@ -529,7 +529,7 @@
           "source": "https://render.com/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "resend": {
       "facts": {
@@ -558,7 +558,7 @@
           "source": "https://resend.com/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "retool": {
       "facts": {
@@ -575,7 +575,7 @@
           "source": "https://retool.com/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "sentry": {
       "facts": {
@@ -598,7 +598,7 @@
           "source": "https://sentry.io/security/"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "supabase": {
       "facts": {
@@ -627,7 +627,7 @@
           "source": "https://supabase.com/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "supabase-auth": {
       "facts": {
@@ -656,7 +656,7 @@
           "source": "https://supabase.com/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "supabase-realtime": {
       "facts": {
@@ -679,7 +679,7 @@
           "source": "https://supabase.com/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "telnyx": {
       "facts": {
@@ -702,7 +702,7 @@
           "source": "https://telnyx.com/data-privacy"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "trigger-dev": {
       "facts": {
@@ -725,7 +725,7 @@
           "source": "https://trigger.dev/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "turbopuffer": {
       "facts": {
@@ -765,7 +765,7 @@
           "source": "https://www.twilio.com/en-us/hipaa"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "typesense": {
       "facts": {
@@ -794,7 +794,7 @@
           "source": "https://cloud.typesense.org/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "upstash-qstash": {
       "facts": {
@@ -811,7 +811,7 @@
           "source": "https://upstash.com/docs/common/help/compliance"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "upstash-redis": {
       "facts": {
@@ -834,7 +834,7 @@
           "source": "https://upstash.com/docs/common/help/compliance"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "vercel": {
       "facts": {
@@ -857,7 +857,7 @@
           "source": "https://vercel.com/docs/security/compliance"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "vercel-blob": {
       "facts": {
@@ -880,7 +880,7 @@
           "source": "https://vercel.com/docs/security/compliance"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "vercel-global-config": {
       "facts": {
@@ -903,7 +903,7 @@
           "source": "https://vercel.com/docs/security/compliance"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "vercel-web-analytics": {
       "facts": {
@@ -926,7 +926,7 @@
           "source": "https://vercel.com/docs/security/compliance"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     },
     "workos-authkit": {
       "facts": {
@@ -949,7 +949,7 @@
           "source": "https://workos.com/security"
         }
       },
-      "readOn": "2026-12-03"
+      "readOn": "2026-12-04"
     }
   }
 }
