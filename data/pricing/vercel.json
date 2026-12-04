@@ -1,7 +1,7 @@
 {
   "slug": "vercel",
   "url": "https://vercel.com/pricing",
-  "readOn": "2026-11-18",
+  "readOn": "2026-12-04",
   "lines": [
     "$0/mo.",
     "$20/mo.",
@@ -12,6 +12,8 @@
     "1M allowed requests / month included",
     "Starting at $0.50 per 1M allowed requests",
     "$1 per 1,000 Deep Analysis checks",
+    "$200 / project / month",
+    "$2 per 1,000 views",
     "Starting at $0.40 per 1M",
     "200k / month included",
     "Starting at $4 per 1M",

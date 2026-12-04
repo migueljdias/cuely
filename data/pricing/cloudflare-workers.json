@@ -1,7 +1,7 @@
 {
   "slug": "cloudflare-workers",
   "url": "https://developers.cloudflare.com/workers/platform/pricing/",
-  "readOn": "2026-11-19",
+  "readOn": "2026-12-04",
   "lines": [
     "The Workers Paid plan includes Workers, Pages Functions, Workers KV, Hyperdrive, and Durable Objects usage for a minimum charge of $5 USD per month for an account. The plan includes increased initial usage allotments, with clear charges for usage that exceeds the base plan. There are no additional c…",
     "100,000 per day",
@@ -38,11 +38,6 @@
     "$2.20",
     "((7 ms of CPU time per request * 20,000,000 requests) - 30,000,000 included CPU ms) / 1,000,000 * $0.02",
     "$34.20",
-    "200,000 per day",
-    "3 Days",
-    "20 million included per month",
-    "+$0.60 per additional million",
-    "7 Days",
     "10 million / month, +$0.05/million",
     "10 million/month, + $0.50/million",
     "1 million/month, + $5.00/million",

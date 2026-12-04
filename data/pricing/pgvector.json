@@ -1,8 +1,9 @@
 {
   "slug": "pgvector",
   "url": "https://neon.com/docs/extensions/pgvector",
-  "readOn": "2026-11-29",
+  "readOn": "2026-12-04",
   "lines": [
+    "Egress is now 10% cheaper, and every paid project still includes 500 GB a month",
     "SET maintenance_work_mem='10 GB';",
     "The recommended setting is your working set size (the size of your tuples for vector index creation). However, your maintenance_work_mem setting should not exceed 50 to 60 percent of your compute's available RAM. For example, the maintenance_work_mem='10 GB' setting shown above has been successfully…",
     "Choosing an appropriate number of lists. A good starting point is rows/1000 for up to 1M rows and sqrt(rows) for over 1M rows."
