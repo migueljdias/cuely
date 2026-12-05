@@ -1,13 +1,14 @@
 {
   "slug": "vercel-global-config",
   "url": "https://vercel.com/docs/global-config/global-config-limits",
-  "readOn": "2026-11-12",
+  "readOn": "2026-12-05",
   "lines": [
     "$3 per 1,000,000 Reads",
     "$1 per 100 Writes",
     "1 MB",
     "7 days",
     "90 days",
-    "365 days"
+    "365 days",
+    "Each Global Config can contain up to 10,000 top-level items. Only top-level keys count toward this limit, so an item whose value is an object or array counts as one item regardless of how many entries it contains. This limit applies in addition to the maximum store size, so a store can reach the ite…"
   ]
 }
