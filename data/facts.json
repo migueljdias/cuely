@@ -1,40 +1,40 @@
 {
   "tools": {
     "ably": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "airtable": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "algolia": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "amazon-route-53": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "amazon-s3": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "amazon-ses": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "apns-direct": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "appsheet": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "better-auth": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "better-stack": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "cached-polling": {
@@ -45,22 +45,22 @@
       "askedOn": "2026-12-02"
     },
     "clerk": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "cloudflare-dns": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "cloudflare-durable-objects": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "cloudflare-kv": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "cloudflare-r2": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "cloudflare-workers": {
@@ -71,11 +71,11 @@
       "askedOn": "2026-12-03"
     },
     "doppler": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "expo-eas": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "expo-push": {
@@ -83,43 +83,43 @@
       "askedOn": "2026-12-03"
     },
     "firebase": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "firebase-cloud-messaging": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "gemini-api": {
       "verifiedOn": "2026-12-03",
       "askedOn": "2026-12-03"
     },
     "glide": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "infisical": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "inngest": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "lemon-squeezy": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "liveblocks": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "medusa": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "meilisearch": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "native-toolchains": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "neon": {
@@ -134,14 +134,14 @@
       "verifiedOn": "2026-12-04"
     },
     "onesignal": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "openai-api": {
       "verifiedOn": "2026-11-20",
       "askedOn": "2026-12-02"
     },
     "paddle": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "payload": {
       "verifiedOn": "2026-12-03",
@@ -151,10 +151,10 @@
       "verifiedOn": "2026-12-03"
     },
     "pinecone": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "plausible": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "postgres-full-text": {
       "verifiedOn": "2026-12-03",
@@ -165,37 +165,37 @@
       "askedOn": "2026-12-02"
     },
     "postmark": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "pusher": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "redis-cloud": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "render": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "resend": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "retool": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "revenuecat": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "sanity": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "sentry": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "shopify": {
@@ -203,42 +203,42 @@
       "askedOn": "2026-12-02"
     },
     "stripe": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "stripe-connect": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "supabase": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-03"
     },
     "supabase-auth": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-03"
     },
     "supabase-realtime": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-03"
     },
     "telnyx": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "trigger-dev": {
-      "verifiedOn": "2026-12-05"
+      "verifiedOn": "2026-12-06"
     },
     "turbopuffer": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "turso": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "twilio": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "typesense": {
@@ -246,18 +246,18 @@
       "askedOn": "2026-12-02"
     },
     "upstash-qstash": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "upstash-redis": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "paidStartsAt": "Pay as you go: $0.20 per 100K commands; storage $0.25 per GB with no free allowance on paid plans, counted on every replica; bandwidth free up to 200 GB a month, then $0.03/GB. Fixed 250 MB: $10/month with no per-command billing."
     },
     "vercel": {
       "verifiedOn": "2026-12-03"
     },
     "vercel-blob": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "vercel-global-config": {
@@ -265,7 +265,7 @@
       "askedOn": "2026-12-02"
     },
     "vercel-web-analytics": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "vonage": {
@@ -273,11 +273,11 @@
       "askedOn": "2026-12-02"
     },
     "workos-authkit": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     },
     "xcode-cloud": {
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-06",
       "askedOn": "2026-12-02"
     }
   }
