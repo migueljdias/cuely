@@ -1,9 +1,9 @@
 {
   "slug": "amazon-route-53",
   "url": "https://aws.amazon.com/route53/pricing/",
-  "readOn": "2026-11-21",
+  "readOn": "2026-12-09",
   "lines": [
-    "88% of agent pilots stall. Learn what the rest do differently",
+    "Register free for 60+ top sessions and live Q&A on December 15",
     "$0.50 per hosted zone per month for the first 25 hosted zones",
     "$0.10 per hosted zone per month for additional hosted zones",
     "The monthly Standard hosted zone prices listed above are not prorated for partial months. A hosted zone is charged at the time it is created and on the first day of each subsequent month. To allow testing, a hosted zone that is deleted within 12 hours of creation is not charged. However, any queries…",

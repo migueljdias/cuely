@@ -1,10 +1,10 @@
 {
   "slug": "sentry",
   "url": "https://sentry.io/pricing/",
-  "readOn": "2026-12-08",
+  "readOn": "2026-12-09",
   "lines": [
     "$29/mo",
-    "Seer: AI debugging agent (500 credits included)",
+    "Seer: AI debugging agent ($5 credit included)",
     "$89/mo",
     "Insights (90 day lookback)",
     "$5 credit",
@@ -21,8 +21,7 @@
     "0 hours",
     "From $0.0315 / hour",
     "From $0.25 / hour",
-    "0 credits",
-    "500 credits",
+    "$5",
     "30 days",
     "90 days",
     "Plan Base$26.00/mo",
