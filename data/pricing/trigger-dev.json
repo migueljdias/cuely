@@ -1,7 +1,7 @@
 {
   "slug": "trigger-dev",
   "url": "https://trigger.dev/pricing",
-  "readOn": "2026-11-30",
+  "readOn": "2026-12-10",
   "lines": [
     "Star 16.9k",
     "$0/month",
@@ -41,7 +41,7 @@
     "Yes. All plans are limited to 1,500 API requests per minute, and you can request a higher limit on paid plans. If you need to trigger many tasks at once, use batchTrigger() to fit up to 1,000 tasks in a single API call. See the full limits docs .",
     "Yes. Concurrency is limited on our Free plan but you can increase your concurrency limit by upgrading to a paid plan. If your tasks require more than the Pro plan limit ( 200 ), you can purchase bundles of 50 for $10 per month.",
     "A simple task triggering using APIs will take about 5 minutes to create.",
-    "The Free plan includes $5 of compute credits every month and 20 concurrent runs. Once those credits are used, you'll need to upgrade to keep running tasks. On paid plans, your tasks keep running and compute past your included credits is billed at our compute usage rates .",
+    "The Free plan includes $5 of usage credits every month and 20 concurrent runs. Once those credits are used, you'll need to upgrade to keep running tasks. On paid plans, your tasks keep running and usage past your included credits is billed at our compute usage rates .",
     "Yes. Configure billing alerts in your dashboard's organization settings. Standard alerts fire at 75%, 90%, 100%, 200%, and 500% of your monthly budget, and spike alerts catch runaway usage at up to 100x. See the billing alerts docs .",
     "Yes. A signed Business Associate Agreement is available as a $500/month add-on, so you can run tasks that process Protected Health Information on Trigger.dev Cloud. Request a BAA ."
   ]

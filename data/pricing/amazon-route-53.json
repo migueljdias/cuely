@@ -1,7 +1,7 @@
 {
   "slug": "amazon-route-53",
   "url": "https://aws.amazon.com/route53/pricing/",
-  "readOn": "2026-12-09",
+  "readOn": "2026-12-10",
   "lines": [
     "Register free for 60+ top sessions and live Q&A on December 15",
     "$0.50 per hosted zone per month for the first 25 hosted zones",
@@ -53,7 +53,7 @@
     "Basic (HTTP, TCP): $0.50 per health check per month",
     "Optional features (HTTPS, string matching, fast request interval): $1.00 per optional feature per month, in addition to the basic price",
     "$0.65 per Resolver on Outpost per hour (second-generation AWS Outposts racks only)",
-    "$0.125 per ENI per hour",
+    "$0.125 per ENI per hour (First and second-generation multi-rack Outposts)",
     "Customers will get a 30-day free trial that is limited to the first two regions with DNS filtering included and up to 1 billion queries. Any usage beyond these limits will be charged based on the published pricing.",
     "The first two AWS Regions are bundled for a single price of $5.00 per hour ($4.50 per hour without DNS filtering).",
     "Additional regions: $1.50 per hour per region ($0.75 per hour without DNS filtering) .",
