@@ -12,7 +12,7 @@
       "lines": "ec278145fd9ca6d0"
     },
     "ai-agent-app#8b544a1a33": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "c48be50afae0c44a",
       "askedWith": "cf3301be70dc"
@@ -30,7 +30,7 @@
       "askedWith": "3d06f0732c9d"
     },
     "ai-docs-app#8482146f53": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "text": "Vercel functions run at most 300 seconds on Hobby and 800 on Pro (1800 in beta), counting streamed responses; parse long PDFs in a background job.",
       "lines": "c92a0af9c8f81106",
@@ -47,12 +47,12 @@
       "lines": "c757b77bd5846c7e"
     },
     "app-store-fees": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "b59ba27070a3c801"
     },
     "appsheet-in-workspace": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "a180ba092676fc7e"
     },
@@ -64,44 +64,44 @@
       "askedWith": "3609fb7015ec"
     },
     "b2b-saas#1c3897eb4c": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "askedWith": "205f05f4e931",
       "lines": "137852fc93f47b16"
     },
     "b2b-saas#ce0d9ebc10": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "askedWith": "b1fd5f01988d",
       "lines": "94ff97d255a3b4aa"
     },
     "background-checks": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "1b7f624f1395ad88"
     },
     "browser-extension#91785b84f3": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "b95ffa63884d9b0f"
     },
     "browser-extension#c06aabc23f": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "ebb2ef7a42502b68"
     },
     "browser-extension#f2dc113b7f": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "6404b63e895c1118"
     },
     "connect-pricing": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "612e339a0c29edca"
     },
     "consumer-web-app#238fe0ed53": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "b15d40012566fe41"
     },
@@ -113,19 +113,19 @@
       "askedWith": "63b5ff23013c"
     },
     "consumer-web-app#80206ba498": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "text": "Next.js on Workers runs through the OpenNext adapter, which doesn't support the edge runtime and supports Node middleware only experimentally (since 1.20.3), and the Worker's gzip size must stay under 3 MiB on Free and 10 MiB on Paid.",
       "lines": "15ac95b8a8e4ec16",
       "askedWith": "e517e3bec4d9"
     },
     "consumer-web-app#f8a60de7a8": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "4aa595728dfe3544"
     },
     "daily-web-game#4802ce630d": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "text": "Upstash Redis Free is 500K commands a month; pay as you go is $0.20 per 100K with a budget you set, and Free, pay as you go and most Fixed plans allow up to 10,000 commands a second (16,000 on Fixed 100GB and 500GB).",
       "lines": "5ce37275817f899f",
@@ -138,28 +138,28 @@
       "lines": "068504920afe0859"
     },
     "daily-web-game#aff85df813": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "askedWith": "bce0bbccad26",
       "lines": "9ebf51f6fed122d1"
     },
     "daily-web-game#c2718ba3c9": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "2bb13df2a4b1f14b"
     },
     "daily-web-game#ed021e78db": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "0d3c05304a336f74"
     },
     "developer-api#7417da4069": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "e1663f212b4df2a3"
     },
     "developer-api#b389c87789": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "60077ea666aa5c5b"
     },
@@ -170,7 +170,7 @@
       "lines": "47b3cbab91410932"
     },
     "developer-api#ddf8862220": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "85ee92e18598400e"
     },
@@ -182,12 +182,12 @@
       "askedWith": "f8b4393e518c"
     },
     "game-free-plans-stop": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "63aa163340c0ae29"
     },
     "game-poll-dont-push": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "a3aca3ba57977151"
     },
@@ -197,32 +197,32 @@
       "askedWith": "1b0b17d3ba51"
     },
     "internal-dont-build": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "f37ee6cfb5c39be2"
     },
     "internal-tool#1c9b5047c1": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "1ddfc9e04339baec"
     },
     "internal-tool#4c82d0f2e6": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "dfe35428ab47ea86"
     },
     "internal-tool#cdebf3b7c3": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "e3b0c44298fc1c14"
     },
     "ios-in-app-purchase": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "1d27103bc4865620"
     },
     "ios-sdk-minimum": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "askedWith": "3c40f34ee6c8",
       "lines": "44e8694fb63a5895"
@@ -233,13 +233,13 @@
       "lines": "7c1eab83c7cea62f"
     },
     "marketplace#820d1c4ab6": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "text": "With Stripe handling pricing for connected accounts there are no extra Connect fees; if you handle pricing it's $2 per monthly active account and 0.25% + 25¢ per payout. Instant payouts are 1% of payout volume either way.",
       "lines": "f52e05b339c7581e"
     },
     "marketplace#abd56453ef": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "askedWith": "e7ddbf44922e",
       "lines": "f9a7ed7f8f86d025"
@@ -257,48 +257,48 @@
       "lines": "e7b1994afe0537f5"
     },
     "mobile-subscription-app#a1502f3246": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "askedWith": "299020706f2c",
       "lines": "f1d58ea004f09590"
     },
     "mobile-subscription-app#b6d493eb22": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "e5cab4d9305078b5"
     },
     "mobile-subscription-app#b8a0acb69d": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "dddabf52e4244348"
     },
     "mobile-subscription-app#b92ef2371f": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "22933b086a45a35a"
     },
     "native-ios-app#667ddec3dd": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "0350f71019c0da8b"
     },
     "native-ios-app#b6d493eb22": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "e5cab4d9305078b5"
     },
     "native-ios-app#bbb0c4005d": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "299f7a2153e2191a"
     },
     "native-ios-app#c1e62076ca": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "1cb7b693b67b86f6"
     },
     "native-ios-app#d88e4ccc1c": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "ea31c84361b21990"
     },
@@ -308,7 +308,7 @@
       "lines": "4fd4ffa09331374a"
     },
     "online-store#968f6c95ea": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "text": "A custom store on Medusa has no per-sale platform fee (0.0% GMV on every Cloud plan), but Medusa Cloud starts at $29/month and you add your own payment provider and build time.",
       "lines": "7b4ff33ed1de71ac",
@@ -327,14 +327,14 @@
       "lines": "cabcf243482a8756"
     },
     "realtime-free-limits": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "text": "Live features have their own limits: Liveblocks Free allows 500 monthly active rooms and 10 people per room at once; Pro keeps the 10-per-room cap, so bigger sessions need Team ($500/month billed annually, 50 per room).",
       "lines": "d8ca3ea2a699879d",
       "askedWith": "e966677fe87f"
     },
     "sign-in-with-apple": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "lines": "2242eab264ed7560"
     },
@@ -349,13 +349,13 @@
       "lines": "64f8e09def361595"
     },
     "store-accounts": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "askedWith": "edc64219a346",
       "lines": "f1a45320b2555ed9"
     },
     "store-fees": {
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-12",
       "askedOn": "2026-12-02",
       "text": "The stores take a cut of in-app revenue: Apple 15% under the Small Business Program (up to $1M in proceeds a year), Google Play 10% + 5% billing fee on auto-renewing subscriptions for the first $1M in the US, EEA, UK, Australia and Japan.",
       "lines": "11e8cda3875d637c"
