@@ -1,7 +1,7 @@
 {
   "slug": "vercel",
   "url": "https://vercel.com/pricing",
-  "readOn": "2026-12-04",
+  "readOn": "2026-12-13",
   "lines": [
     "$0/mo.",
     "$20/mo.",
@@ -30,8 +30,9 @@
     "Starting at $0.05 per 1K",
     "300K / month included",
     "100K / month included",
+    "50K / month included",
     "$3 per 1M reads",
-    "100 writes / month included",
+    "250 writes / month included",
     "$1 per 100 writes",
     "2 included projects",
     "then $250 per additional project",
