@@ -18,6 +18,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
+import { EFFORT, MODEL, track } from "./claude-model";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { COST_PROFILE, tools } from "@/catalog";
@@ -26,7 +27,6 @@ import { dollarAmounts, type PricingSnapshot } from "@/freshness/pricing";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const FILE = path.join(ROOT, "data", "facts.json");
-const MODEL = "claude-opus-5-5";
 
 const arg = (name: string) => {
   const i = process.argv.indexOf(name);
@@ -98,13 +98,12 @@ async function askFetching(tool: (typeof tools)[number]): Promise<{ proposal: Pr
     const response = await client.beta.messages.parse({
       model: MODEL,
       max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
       tools: [{ type: "web_fetch_20260209", name: "web_fetch", max_uses: 3, allowed_domains: [new URL(tool.pricingUrl).hostname] }],
-      output_config: { effort: "high", format: zodOutputFormat(FetchedSchema) },
+      output_config: { effort: EFFORT, format: zodOutputFormat(FetchedSchema) },
       system: SYSTEM,
       messages,
     });
+    track(response.usage);
     if (response.stop_reason === "pause_turn") {
       messages.push({ role: "assistant", content: response.content });
       continue;
@@ -152,12 +151,11 @@ async function ask(tool: (typeof tools)[number], lines: string[], added: string[
   const response = await client.beta.messages.parse({
     model: MODEL,
     max_tokens: 16000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    output_config: { effort: "high", format: zodOutputFormat(ProposalSchema) },
+    output_config: { effort: EFFORT, format: zodOutputFormat(ProposalSchema) },
     system: SYSTEM,
     messages: [{ role: "user", content: prompt }],
   });
+  track(response.usage);
   if (response.stop_reason === "refusal") return { refused: "The model declined to read this page." };
   if (response.stop_reason === "max_tokens" || !response.parsed_output) return { refused: "The model's answer was cut off or unreadable." };
   const p = response.parsed_output;

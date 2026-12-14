@@ -19,6 +19,7 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs
 import { createHash } from "node:crypto";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
+import { EFFORT, MODEL, track } from "./claude-model";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { handCatches } from "@/catalog";
@@ -27,7 +28,6 @@ import { htmlToLines } from "@/freshness/pricing";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const FILE = path.join(ROOT, "data", "catches.json");
-const MODEL = "claude-opus-5-5";
 const USER_AGENT = "Mozilla/5.0 (compatible; CuelyFreshness/1.0; +https://cuely.dev)";
 const TIMEOUT_MS = 25_000;
 const FETCHES = 6;
@@ -136,13 +136,12 @@ async function ask(c: (typeof handCatches)[number], current: string, lines: stri
     const response = await client.beta.messages.parse({
       model: MODEL,
       max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
       ...(lines ? {} : { tools: [{ type: "web_fetch_20260209" as const, name: "web_fetch" as const, max_uses: 3, allowed_domains: [...new Set(urlsOf(c).map((u) => new URL(u).hostname))] }] }),
-      output_config: { effort: "high", format: zodOutputFormat(ProposalSchema) },
+      output_config: { effort: EFFORT, format: zodOutputFormat(ProposalSchema) },
       system: SYSTEM,
       messages,
     });
+    track(response.usage);
     if (response.stop_reason === "pause_turn") {
       messages.push({ role: "assistant", content: response.content });
       continue;
