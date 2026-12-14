@@ -20,6 +20,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
+import { EFFORT, MODEL, track } from "./claude-model";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { tools } from "@/catalog";
@@ -31,7 +32,6 @@ import {
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DIR = path.join(ROOT, "data", "compliance");
 const FILE = path.join(ROOT, "data", "compliance.json");
-const MODEL = "claude-opus-5-5";
 const USER_AGENT = "Mozilla/5.0 (compatible; CuelyFreshness/1.0; +https://cuely.dev)";
 const TIMEOUT_MS = 25_000;
 const FETCHES = 6;
@@ -156,12 +156,11 @@ async function ask(tool: Tool, pages: ComplianceSnapshot["pages"]): Promise<Comp
   const response = await client.beta.messages.parse({
     model: MODEL,
     max_tokens: 16000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    output_config: { effort: "high", format: zodOutputFormat(ProposalSchema) },
+    output_config: { effort: EFFORT, format: zodOutputFormat(ProposalSchema) },
     system: SYSTEM,
     messages: [{ role: "user", content: prompt }],
   });
+  track(response.usage);
   if (response.stop_reason === "refusal") return { refused: "The model declined to read these pages." };
   if (response.stop_reason === "max_tokens" || !response.parsed_output) return { refused: "The model's answer was cut off or unreadable." };
   return response.parsed_output;
