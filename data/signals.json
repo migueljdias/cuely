@@ -224,7 +224,7 @@
       "incidents": {
         "minor": 13,
         "major": 1,
-        "critical": 0,
+        "critical": 1,
         "source": "https://resend-status.com"
       },
       "advisories": {
@@ -470,7 +470,7 @@
     "pinecone": {
       "incidents": {
         "minor": 5,
-        "major": 6,
+        "major": 5,
         "critical": 0,
         "source": "https://status.pinecone.io"
       },
