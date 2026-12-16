@@ -1,7 +1,7 @@
 {
   "slug": "ably",
   "url": "https://ably.com/pricing",
-  "readOn": "2026-11-12",
+  "readOn": "2026-12-16",
   "lines": [
     "1K",
     "5K",
@@ -10,17 +10,16 @@
     "50K",
     "100K+",
     "1K monthly active users. Free: $0. Pro: $29. Business: $349. Enterprise: Let’s talk",
-    "$0$00123456789",
-    "$29$2012345678990123456789",
+    "$0",
+    "$29",
     "1K MAUs",
     "<1 business day email support SLA",
     "99.999% uptime SLO",
-    "$349$301234567894012345678990123456789",
+    "$349",
     "<4 business hours service impaired SLA",
     "99.999% uptime SLA",
     "<1 business hour email support SLA",
     "<15 minutes critical support SLA",
-    "$0",
     "From $29 / month",
     "From $349 / month",
     "Message survivability designed for 99.999999% (8x9s)",
@@ -31,6 +30,8 @@
     "<1 business day",
     "<1 business hour",
     "<4 business hours",
-    "<15 minutes"
+    "<15 minutes",
+    "We charge $0.05 for each additional MAU, billed on your next invoice.",
+    "Yes. We bill on MAUs because MAUs scale naturally with your business, and you shouldn't be penalized for growing. Our Fair Usage Policy exists only for the small number of accounts whose usage doesn't reflect genuine application growth, so we don't have to raise prices for everyone else to cover a h…"
   ]
 }

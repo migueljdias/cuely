@@ -1,7 +1,7 @@
 {
   "slug": "turbopuffer",
   "url": "https://turbopuffer.com/pricing",
-  "readOn": "2026-11-12",
+  "readOn": "2026-12-16",
   "lines": [
     "$16/month",
     "Audit Log Streams+$128/mo",
@@ -23,7 +23,7 @@
     "(min $16 /mo for launch plan)",
     "$7",
     "All indexed attributes (FTS-indexed fields, vectors, filters, etc.) are billed at the same rate. By default attributes are at least indexed for filtering. Attributes that are explicitly not indexed/filterable in the schema are billed at a 50% discount. Billing is based on the total logical size of a…",
-    "Queries are billed as the sum of two components: the amount of data queried and the amount of data returned. Data queried is calculated as the actual size of the queried namespace or 1.28 GB, whichever is greater. We offer an 80% marginal discount on data queried between 32 GB and 128 GB, and a 96% …",
+    "Queries are billed as the sum of two components: the amount of data queried and the amount of data returned. Data queried is calculated as the logical size of the queried namespace or 1.28 GB, whichever is greater. We offer an 80% marginal discount on data queried between 32 GB and 128 GB, and a 96%…",
     "Minimum charge: Every write is billed at least 10 KB, even if the actual size is smaller. A 1 KB write costs the same as a 10 KB write.",
     "Batch write discount: The discount increases with batch size and reaches 50% at approximately 3.2 MB.",
     "How it works: The discount is calculated once per batch based on the total batch size, then applied uniformly to all bytes in that batch. It is not tiered. If you send a batch that is 3.2 MB or larger, all bytes in that batch receive the 50% discount.",
