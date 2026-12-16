@@ -1,7 +1,7 @@
 {
   "slug": "medusa",
   "url": "https://medusajs.com/pricing",
-  "readOn": "2026-11-24",
+  "readOn": "2026-12-16",
   "lines": [
     "From$29/month",
     "From$99/month",
@@ -12,6 +12,8 @@
     "99.99% uptime SLA",
     "0.0%",
     "$50 / mo",
+    "$1 / 1,000",
+    "then $1 / 1,000",
     "1M request / mo",
     "then $0.3 / 1M requests",
     "5M request / mo",

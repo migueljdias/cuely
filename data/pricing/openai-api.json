@@ -1,8 +1,9 @@
 {
   "slug": "openai-api",
   "url": "https://developers.openai.com/api/docs/pricing",
-  "readOn": "2026-12-11",
+  "readOn": "2026-12-16",
   "lines": [
+    "Use Short for up to 272,000 input tokens. Above that, use Long where available. For GPT‑6.3 Astra, Long rates apply to the entire request.",
     "Prices per 1M tokens.",
     "30m write",
     "$8.00",
