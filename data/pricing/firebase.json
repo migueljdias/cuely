@@ -1,7 +1,7 @@
 {
   "slug": "firebase",
   "url": "https://firebase.google.com/pricing",
-  "readOn": "2026-11-12",
+  "readOn": "2026-12-17",
   "lines": [
     "if eligible, get $300 in free credit",
     "If eligible, get $300 in free credit",
@@ -41,7 +41,6 @@
     "No-cost up to 100 GB/month",
     "No-cost up to 5K/month",
     "No-cost up to 50K/month",
-    "8,300K/day",
     "No-cost up to 250K operations per month",
     "Then $0.90 per million operations",
     "Limit 1 per project.",

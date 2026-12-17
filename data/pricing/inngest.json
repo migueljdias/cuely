@@ -1,7 +1,7 @@
 {
   "slug": "inngest",
   "url": "https://www.inngest.com/pricing",
-  "readOn": "2026-12-08",
+  "readOn": "2026-12-17",
   "lines": [
     "7.1K",
     "Trusted by 100k+",
@@ -39,6 +39,8 @@
     "14 day trace history",
     "1 minute metrics granularity",
     "90 day trace history",
+    "Early-stage startup? Get 50% off Pro for 12 months.",
+    "New customers that are bootstrapped or have raised between $100K and $5M can apply for the Inngest Startup Program.",
     "$0.000011$0.0396",
     "$0.000003$0.0108",
     "Show machine sizes1–16 vCPU · 1–128 GB RAM",
@@ -101,6 +103,7 @@
     "50K includedthen $1.50 per 1K",
     "250K included",
     "$300",
-    "On Pro, overage is metered at tiered rates that decrease as volume grows (from $0.000050 down to $0.000015 per execution, based on current published rates). On Free, there's no metered overage — execution pauses once you hit the free quota, and you'll need to upgrade to resume."
+    "On Pro, overage is metered at tiered rates that decrease as volume grows (from $0.000050 down to $0.000015 per execution, based on current published rates). On Free, there's no metered overage — execution pauses once you hit the free quota, and you'll need to upgrade to resume.",
+    "Yes. Through the Inngest Startup Program, qualifying early-stage startups get 50% off the Pro plan for 12 months. It's for new customers founded in the last 5 years, with 3 to 24 employees, that are bootstrapped or have raised between $100K and $5M."
   ]
 }
