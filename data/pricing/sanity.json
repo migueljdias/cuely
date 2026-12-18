@@ -1,7 +1,7 @@
 {
   "slug": "sanity",
   "url": "https://www.sanity.io/pricing",
-  "readOn": "2026-12-15",
+  "readOn": "2026-12-18",
   "lines": [
     "$0forever",
     "Up to 20 user seats",
@@ -40,9 +40,10 @@
     "$0.05 per AI credit",
     "500K",
     "$1.00 per 1M",
+    "20K",
+    "$1.00 per 20K",
     "20K GB-seconds",
     "$1.00 per 20K GB-seconds",
-    "$0.05 per action",
     "$0 forever",
     "$15 per seat / month",
     "50k",
