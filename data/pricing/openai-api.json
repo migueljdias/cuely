@@ -1,7 +1,7 @@
 {
   "slug": "openai-api",
   "url": "https://developers.openai.com/api/docs/pricing",
-  "readOn": "2026-12-18",
+  "readOn": "2026-12-19",
   "lines": [
     "For models and service tiers with Long rates, use Short for requests with up to 272,000 input tokens, including cached input. Above 272,000 input tokens, Long rates apply to all input and output tokens in that request.",
     "Prices per 1M tokens.",
@@ -64,7 +64,9 @@
     "$2.50",
     "$0.625",
     "$0.05 / minute",
+    "$0.07 / minute",
     "$0.02 / minute",
+    "GPT-Live bills sessions per second. For gpt-live-1.2, the $0.07 per minute video rate includes $0.05 for audio and $0.02 for video. The extra $0.02 applies only while the caller shares video. To estimate the total cost, add any backend model and tool charges separately.",
     "$32.00",
     "$64.00",
     "$0.40",
