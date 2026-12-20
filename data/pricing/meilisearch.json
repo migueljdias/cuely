@@ -1,9 +1,9 @@
 {
   "slug": "meilisearch",
   "url": "https://www.meilisearch.com/pricing",
-  "readOn": "2026-12-08",
+  "readOn": "2026-12-20",
   "lines": [
-    "60.2k",
+    "60.3k",
     "Meilisearch Cloud starts at $20/month with a 14-day free trial. Self-hosting the open-source engine is free.",
     "$20/month",
     "XS to XL instances, up to 4 vCPU and 16 GB RAM",
