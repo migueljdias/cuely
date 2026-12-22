@@ -1,7 +1,7 @@
 {
   "slug": "sentry",
   "url": "https://sentry.io/pricing/",
-  "readOn": "2026-12-10",
+  "readOn": "2026-12-22",
   "lines": [
     "$29/mo",
     "Seer: AI debugging agent ($5 credit included)",
@@ -85,6 +85,7 @@
     "UI profile hrs$0.00",
     "Total$26.00/mo",
     "$5 credit included in all paid plans, refreshes monthly",
-    "Your paid plan includes $5 of Seer credit each billing cycle. Use it for any Seer feature, such as an issue fix or a Seer Agent conversation. Usage is measured by the cent and charged per action rather than as a fixed monthly volume. To buy more, enable auto-reload, which adds credit to your wallet.…"
+    "Your paid plan includes $5 of Seer credit each billing cycle. Use it for any Seer feature, such as an issue fix or a Seer Agent conversation. Usage is measured by the cent and charged per action rather than as a fixed monthly volume. To buy more, enable auto-reload, which adds credit to your wallet.…",
+    "Nothing you need to act on. After 14 days, if you haven’t picked a paid plan, your organization moves to the free Developer plan and you keep using Sentry. Read how trials work."
   ]
 }

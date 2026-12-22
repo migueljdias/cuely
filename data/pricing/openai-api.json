@@ -1,7 +1,7 @@
 {
   "slug": "openai-api",
   "url": "https://developers.openai.com/api/docs/pricing",
-  "readOn": "2026-12-19",
+  "readOn": "2026-12-22",
   "lines": [
     "For models and service tiers with Long rates, use Short for requests with up to 272,000 input tokens, including cached input. Above 272,000 input tokens, Long rates apply to all input and output tokens in that request.",
     "Prices per 1M tokens.",
@@ -83,9 +83,11 @@
     "$0.034 / minute",
     "$0.017 / minute",
     "Audio understanding uses about 600 tokens of context per minute. OpenAI bills 20 input tokens per second, or 1,200 per minute. This count already includes the 2× audio multiplier. Prices are per 1M tokens at the Standard rate for short context.",
+    "Short $200.00 Long $300.00",
+    "Short $50.00 Long $100.00",
+    "Short $100.00 Long $200.00",
     "Short $100.00 Long $150.00",
     "Short $25.00 Long $50.00",
-    "Short $50.00 Long $100.00",
     "Short $50.00 Long $75.00",
     "Short $12.50 Long $25.00",
     "Regional processing (data residency) endpoints are charged a 10% uplift for models released on or after March 5, 2026. For standalone FedRAMP endpoints, GPT-6 Rosalind rates are 10% above the corresponding global rates.",
