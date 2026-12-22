@@ -21,7 +21,7 @@
           "source": "https://ably.com/security-and-compliance"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "airtable": {
       "facts": {
@@ -44,7 +44,7 @@
           "source": "https://www.airtable.com/security"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "algolia": {
       "facts": {
@@ -67,7 +67,7 @@
           "source": "https://www.algolia.com/policies/security-measures"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "amazon-s3": {
       "facts": {
@@ -84,7 +84,7 @@
           "source": "https://aws.amazon.com/compliance/soc-faqs/"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "amazon-ses": {
       "facts": {
@@ -101,7 +101,7 @@
           "source": "https://aws.amazon.com/compliance/soc-faqs/"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "better-stack": {
       "facts": {
@@ -164,7 +164,7 @@
           "source": "https://clerk.com/legal/dpa"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "cloudflare-durable-objects": {
       "facts": {
@@ -255,7 +255,7 @@
           "source": "https://firebase.google.com/support/privacy"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "glide": {
       "facts": {
@@ -300,7 +300,7 @@
           "source": "https://liveblocks.io/security"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "meilisearch": {
       "facts": {
@@ -323,7 +323,7 @@
           "source": "https://www.meilisearch.com/eu"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "neon": {
       "facts": {
@@ -398,7 +398,7 @@
           "source": "https://www.netlify.com/security/"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "openai-api": {
       "facts": {
@@ -409,7 +409,7 @@
           "source": "https://platform.openai.com/docs/guides/your-data"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "pinecone": {
       "facts": {
@@ -426,7 +426,7 @@
           "source": "https://www.pinecone.io/security/"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "plausible": {
       "facts": {
@@ -466,7 +466,7 @@
           "source": "https://posthog.com/docs/privacy/gdpr-compliance"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "postmark": {
       "facts": {
@@ -489,7 +489,7 @@
           "source": "https://postmarkapp.com/eu-privacy"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "redis-cloud": {
       "facts": {
@@ -506,7 +506,7 @@
           "source": "https://redis.io/trust/"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "render": {
       "facts": {
@@ -529,7 +529,7 @@
           "source": "https://render.com/security"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "resend": {
       "facts": {
@@ -575,7 +575,7 @@
           "source": "https://retool.com/security"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "sentry": {
       "facts": {
@@ -765,7 +765,7 @@
           "source": "https://www.twilio.com/en-us/hipaa"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "typesense": {
       "facts": {
@@ -794,7 +794,7 @@
           "source": "https://cloud.typesense.org/security"
         }
       },
-      "readOn": "2026-12-21"
+      "readOn": "2026-12-22"
     },
     "upstash-qstash": {
       "facts": {
