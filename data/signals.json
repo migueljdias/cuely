@@ -1,5 +1,5 @@
 {
-  "measuredOn": "2026-12-22",
+  "measuredOn": "2026-12-23",
   "tools": {
     "vercel": {
       "incidents": {
@@ -14,8 +14,8 @@
         "package": "vercel"
       },
       "downloads": {
-        "recent": 23032840,
-        "earlier": 16226666,
+        "recent": 24150106,
+        "earlier": 16299547,
         "package": "vercel"
       }
     },
@@ -32,14 +32,14 @@
         "package": "wrangler"
       },
       "downloads": {
-        "recent": 210028977,
-        "earlier": 90289756,
+        "recent": 211190479,
+        "earlier": 90952335,
         "package": "wrangler"
       }
     },
     "netlify": {
       "incidents": {
-        "minor": 10,
+        "minor": 9,
         "major": 5,
         "critical": 0,
         "source": "https://www.netlifystatus.com"
@@ -50,14 +50,14 @@
         "package": "netlify-cli"
       },
       "downloads": {
-        "recent": 1956916,
-        "earlier": 1610363,
+        "recent": 1948592,
+        "earlier": 1621553,
         "package": "netlify-cli"
       }
     },
     "render": {
       "incidents": {
-        "minor": 9,
+        "minor": 8,
         "major": 3,
         "critical": 0,
         "source": "https://status.render.com"
@@ -73,8 +73,8 @@
         "package": "@neondatabase/serverless"
       },
       "downloads": {
-        "recent": 30883435,
-        "earlier": 15919662,
+        "recent": 30764943,
+        "earlier": 15970007,
         "package": "@neondatabase/serverless"
       }
     },
@@ -91,8 +91,8 @@
         "package": "@supabase/supabase-js"
       },
       "downloads": {
-        "recent": 268216540,
-        "earlier": 110954457,
+        "recent": 267864749,
+        "earlier": 111449005,
         "package": "@supabase/supabase-js"
       }
     },
@@ -104,8 +104,8 @@
         "package": "@libsql/client"
       },
       "downloads": {
-        "recent": 23883578,
-        "earlier": 11742511,
+        "recent": 23829320,
+        "earlier": 11847384,
         "package": "@libsql/client"
       }
     },
@@ -122,8 +122,8 @@
         "package": "@workos-inc/authkit-nextjs"
       },
       "downloads": {
-        "recent": 6400568,
-        "earlier": 3039665,
+        "recent": 6376421,
+        "earlier": 3051512,
         "package": "@workos-inc/authkit-nextjs"
       }
     },
@@ -140,21 +140,21 @@
         "package": "@clerk/nextjs"
       },
       "downloads": {
-        "recent": 15891129,
-        "earlier": 9980169,
+        "recent": 15932925,
+        "earlier": 10043838,
         "package": "@clerk/nextjs"
       }
     },
     "better-auth": {
       "incidents": null,
       "advisories": {
-        "high": 9,
+        "high": 10,
         "critical": 2,
         "package": "better-auth"
       },
       "downloads": {
-        "recent": 84095085,
-        "earlier": 34039119,
+        "recent": 84145350,
+        "earlier": 34327490,
         "package": "better-auth"
       }
     },
@@ -171,8 +171,8 @@
         "package": "@supabase/auth-js"
       },
       "downloads": {
-        "recent": 275590366,
-        "earlier": 112126474,
+        "recent": 274968963,
+        "earlier": 112636864,
         "package": "@supabase/auth-js"
       }
     },
@@ -184,8 +184,8 @@
         "package": "stripe"
       },
       "downloads": {
-        "recent": 141118181,
-        "earlier": 84689048,
+        "recent": 141194334,
+        "earlier": 85170430,
         "package": "stripe"
       }
     },
@@ -202,8 +202,8 @@
         "package": "@paddle/paddle-js"
       },
       "downloads": {
-        "recent": 1189536,
-        "earlier": 765823,
+        "recent": 1181246,
+        "earlier": 772438,
         "package": "@paddle/paddle-js"
       }
     },
@@ -215,8 +215,8 @@
         "package": "@lemonsqueezy/lemonsqueezy.js"
       },
       "downloads": {
-        "recent": 552036,
-        "earlier": 532040,
+        "recent": 548516,
+        "earlier": 532049,
         "package": "@lemonsqueezy/lemonsqueezy.js"
       }
     },
@@ -233,8 +233,8 @@
         "package": "resend"
       },
       "downloads": {
-        "recent": 69447190,
-        "earlier": 46078572,
+        "recent": 69342739,
+        "earlier": 46327716,
         "package": "resend"
       }
     },
@@ -246,8 +246,8 @@
         "package": "postmark"
       },
       "downloads": {
-        "recent": 7410792,
-        "earlier": 4591134,
+        "recent": 7437624,
+        "earlier": 4608226,
         "package": "postmark"
       }
     },
@@ -259,8 +259,8 @@
         "package": "@aws-sdk/client-sesv2"
       },
       "downloads": {
-        "recent": 46166206,
-        "earlier": 16371446,
+        "recent": 46338743,
+        "earlier": 16508458,
         "package": "@aws-sdk/client-sesv2"
       }
     },
@@ -277,8 +277,8 @@
         "package": "@infisical/sdk"
       },
       "downloads": {
-        "recent": 1054837,
-        "earlier": 927018,
+        "recent": 1053328,
+        "earlier": 931148,
         "package": "@infisical/sdk"
       }
     },
@@ -315,8 +315,8 @@
         "package": "@sentry/node"
       },
       "downloads": {
-        "recent": 239207902,
-        "earlier": 148520497,
+        "recent": 239205195,
+        "earlier": 149212917,
         "package": "@sentry/node"
       }
     },
@@ -328,8 +328,8 @@
         "package": "@logtail/node"
       },
       "downloads": {
-        "recent": 2473462,
-        "earlier": 1340473,
+        "recent": 2473889,
+        "earlier": 1345717,
         "package": "@logtail/node"
       }
     },
@@ -341,8 +341,8 @@
         "package": "posthog-js"
       },
       "downloads": {
-        "recent": 109261105,
-        "earlier": 57342871,
+        "recent": 109300859,
+        "earlier": 57788624,
         "package": "posthog-js"
       }
     },
@@ -359,8 +359,8 @@
         "package": "@vercel/analytics"
       },
       "downloads": {
-        "recent": 37880287,
-        "earlier": 27429475,
+        "recent": 37673868,
+        "earlier": 27585643,
         "package": "@vercel/analytics"
       }
     },
@@ -387,8 +387,8 @@
         "package": "@vercel/blob"
       },
       "downloads": {
-        "recent": 43060462,
-        "earlier": 27765756,
+        "recent": 42917406,
+        "earlier": 27901654,
         "package": "@vercel/blob"
       }
     },
@@ -400,8 +400,8 @@
         "package": "@aws-sdk/client-s3"
       },
       "downloads": {
-        "recent": 324104999,
-        "earlier": 190307044,
+        "recent": 324478891,
+        "earlier": 191009932,
         "package": "@aws-sdk/client-s3"
       }
     },
@@ -413,8 +413,8 @@
         "package": "@google/genai"
       },
       "downloads": {
-        "recent": 148966756,
-        "earlier": 99277493,
+        "recent": 149265236,
+        "earlier": 99388067,
         "package": "@google/genai"
       }
     },
@@ -431,8 +431,8 @@
         "package": "@anthropic-ai/sdk"
       },
       "downloads": {
-        "recent": 317651420,
-        "earlier": 165682489,
+        "recent": 318755083,
+        "earlier": 166186384,
         "package": "@anthropic-ai/sdk"
       }
     },
@@ -449,8 +449,8 @@
         "package": "openai"
       },
       "downloads": {
-        "recent": 262702352,
-        "earlier": 166587918,
+        "recent": 263005362,
+        "earlier": 167016368,
         "package": "openai"
       }
     },
@@ -462,8 +462,8 @@
         "package": "pgvector"
       },
       "downloads": {
-        "recent": 4216039,
-        "earlier": 2092284,
+        "recent": 4199887,
+        "earlier": 2108638,
         "package": "pgvector"
       }
     },
@@ -480,8 +480,8 @@
         "package": "@pinecone-database/pinecone"
       },
       "downloads": {
-        "recent": 4453683,
-        "earlier": 3548491,
+        "recent": 4464662,
+        "earlier": 3540387,
         "package": "@pinecone-database/pinecone"
       }
     },
@@ -493,8 +493,8 @@
         "package": "@turbopuffer/turbopuffer"
       },
       "downloads": {
-        "recent": 6177469,
-        "earlier": 3753907,
+        "recent": 6131297,
+        "earlier": 3775914,
         "package": "@turbopuffer/turbopuffer"
       }
     },
@@ -506,8 +506,8 @@
         "package": "@liveblocks/client"
       },
       "downloads": {
-        "recent": 2404497,
-        "earlier": 1618399,
+        "recent": 2422168,
+        "earlier": 1621737,
         "package": "@liveblocks/client"
       }
     },
@@ -524,8 +524,8 @@
         "package": "@supabase/realtime-js"
       },
       "downloads": {
-        "recent": 275009113,
-        "earlier": 112237629,
+        "recent": 274336302,
+        "earlier": 112745320,
         "package": "@supabase/realtime-js"
       }
     },
@@ -537,8 +537,8 @@
         "package": "ably"
       },
       "downloads": {
-        "recent": 6481276,
-        "earlier": 5648301,
+        "recent": 6463836,
+        "earlier": 5674152,
         "package": "ably"
       }
     },
@@ -555,14 +555,14 @@
         "package": "pusher-js"
       },
       "downloads": {
-        "recent": 18940034,
-        "earlier": 11244375,
+        "recent": 18889426,
+        "earlier": 11350607,
         "package": "pusher-js"
       }
     },
     "expo-eas": {
       "incidents": {
-        "minor": 10,
+        "minor": 9,
         "major": 2,
         "critical": 0,
         "source": "https://status.expo.dev"
@@ -573,8 +573,8 @@
         "package": "eas-cli"
       },
       "downloads": {
-        "recent": 10546731,
-        "earlier": 5349351,
+        "recent": 10711403,
+        "earlier": 5383346,
         "package": "eas-cli"
       }
     },
@@ -611,8 +611,8 @@
         "package": "react-native-purchases"
       },
       "downloads": {
-        "recent": 6229497,
-        "earlier": 3252968,
+        "recent": 6430049,
+        "earlier": 3254452,
         "package": "react-native-purchases"
       }
     },
@@ -624,8 +624,8 @@
         "package": "@stripe/connect-js"
       },
       "downloads": {
-        "recent": 5683263,
-        "earlier": 3095371,
+        "recent": 5690326,
+        "earlier": 3113345,
         "package": "@stripe/connect-js"
       }
     },
@@ -637,14 +637,14 @@
         "package": "firebase"
       },
       "downloads": {
-        "recent": 66759269,
-        "earlier": 42958636,
+        "recent": 66969604,
+        "earlier": 43058933,
         "package": "firebase"
       }
     },
     "expo-push": {
       "incidents": {
-        "minor": 10,
+        "minor": 9,
         "major": 2,
         "critical": 0,
         "source": "https://status.expo.dev"
@@ -655,8 +655,8 @@
         "package": "expo-notifications"
       },
       "downloads": {
-        "recent": 42194956,
-        "earlier": 19197097,
+        "recent": 42439927,
+        "earlier": 19285884,
         "package": "expo-notifications"
       }
     },
@@ -668,8 +668,8 @@
         "package": "@react-native-firebase/messaging"
       },
       "downloads": {
-        "recent": 6327283,
-        "earlier": 3954565,
+        "recent": 6330964,
+        "earlier": 3961133,
         "package": "@react-native-firebase/messaging"
       }
     },
@@ -681,8 +681,8 @@
         "package": "react-native-onesignal"
       },
       "downloads": {
-        "recent": 1157569,
-        "earlier": 728716,
+        "recent": 1161631,
+        "earlier": 733078,
         "package": "react-native-onesignal"
       }
     },
@@ -699,8 +699,8 @@
         "package": "@upstash/redis"
       },
       "downloads": {
-        "recent": 32277775,
-        "earlier": 20837398,
+        "recent": 32186243,
+        "earlier": 20933423,
         "package": "@upstash/redis"
       }
     },
@@ -737,8 +737,8 @@
         "package": "@vercel/edge-config"
       },
       "downloads": {
-        "recent": 4872148,
-        "earlier": 4364945,
+        "recent": 4854360,
+        "earlier": 4364597,
         "package": "@vercel/edge-config"
       }
     },
@@ -755,7 +755,7 @@
         "package": "inngest"
       },
       "downloads": {
-        "recent": 13404051,
+        "recent": 13419949,
         "earlier": 998496,
         "package": "inngest"
       }
@@ -768,8 +768,8 @@
         "package": "@trigger.dev/sdk"
       },
       "downloads": {
-        "recent": 6738400,
-        "earlier": 4049927,
+        "recent": 6746377,
+        "earlier": 4059923,
         "package": "@trigger.dev/sdk"
       }
     },
@@ -786,8 +786,8 @@
         "package": "@upstash/qstash"
       },
       "downloads": {
-        "recent": 3099109,
-        "earlier": 2494662,
+        "recent": 3086727,
+        "earlier": 2507709,
         "package": "@upstash/qstash"
       }
     },
@@ -804,8 +804,8 @@
         "package": "twilio"
       },
       "downloads": {
-        "recent": 39150271,
-        "earlier": 25251656,
+        "recent": 39133200,
+        "earlier": 25381023,
         "package": "twilio"
       }
     },
@@ -822,8 +822,8 @@
         "package": "telnyx"
       },
       "downloads": {
-        "recent": 2295878,
-        "earlier": 1239652,
+        "recent": 2273430,
+        "earlier": 1253899,
         "package": "telnyx"
       }
     },
@@ -835,8 +835,8 @@
         "package": "@vonage/server-sdk"
       },
       "downloads": {
-        "recent": 718411,
-        "earlier": 593025,
+        "recent": 714357,
+        "earlier": 592556,
         "package": "@vonage/server-sdk"
       }
     },
@@ -848,8 +848,8 @@
         "package": "algoliasearch"
       },
       "downloads": {
-        "recent": 39975889,
-        "earlier": 33945484,
+        "recent": 39925275,
+        "earlier": 34118105,
         "package": "algoliasearch"
       }
     },
@@ -861,8 +861,8 @@
         "package": "typesense"
       },
       "downloads": {
-        "recent": 5130112,
-        "earlier": 3621431,
+        "recent": 5123653,
+        "earlier": 3647866,
         "package": "typesense"
       }
     },
@@ -874,8 +874,8 @@
         "package": "meilisearch"
       },
       "downloads": {
-        "recent": 3886911,
-        "earlier": 2510879,
+        "recent": 3902685,
+        "earlier": 2540778,
         "package": "meilisearch"
       }
     },
@@ -892,8 +892,8 @@
         "package": "@sanity/client"
       },
       "downloads": {
-        "recent": 21830858,
-        "earlier": 12950014,
+        "recent": 21592910,
+        "earlier": 13085612,
         "package": "@sanity/client"
       }
     },
@@ -905,8 +905,8 @@
         "package": "payload"
       },
       "downloads": {
-        "recent": 6077298,
-        "earlier": 3333909,
+        "recent": 6066772,
+        "earlier": 3368091,
         "package": "payload"
       }
     },
@@ -923,8 +923,8 @@
         "package": "contentful"
       },
       "downloads": {
-        "recent": 6936118,
-        "earlier": 5502749,
+        "recent": 6934604,
+        "earlier": 5496266,
         "package": "contentful"
       }
     },
@@ -941,8 +941,8 @@
         "package": "@shopify/shopify-api"
       },
       "downloads": {
-        "recent": 4241971,
-        "earlier": 2535146,
+        "recent": 4260603,
+        "earlier": 2538127,
         "package": "@shopify/shopify-api"
       }
     },
@@ -959,8 +959,8 @@
         "package": "@medusajs/medusa"
       },
       "downloads": {
-        "recent": 1333261,
-        "earlier": 648907,
+        "recent": 1332091,
+        "earlier": 660319,
         "package": "@medusajs/medusa"
       }
     }
