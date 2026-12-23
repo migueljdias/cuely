@@ -1,7 +1,7 @@
 {
   "slug": "ably",
   "url": "https://ably.com/pricing",
-  "readOn": "2026-12-16",
+  "readOn": "2026-12-23",
   "lines": [
     "1K",
     "5K",
@@ -31,7 +31,7 @@
     "<1 business hour",
     "<4 business hours",
     "<15 minutes",
-    "We charge $0.05 for each additional MAU, billed on your next invoice.",
+    "Paid packages are charged $0.05 for each MAU over your bundle, on your next invoice. Free accounts aren't charged; they're restricted once they pass 500 MAUs.",
     "Yes. We bill on MAUs because MAUs scale naturally with your business, and you shouldn't be penalized for growing. Our Fair Usage Policy exists only for the small number of accounts whose usage doesn't reflect genuine application growth, so we don't have to raise prices for everyone else to cover a h…"
   ]
 }
