@@ -1,7 +1,7 @@
 {
   "slug": "pinecone",
   "url": "https://www.pinecone.io/pricing/",
-  "readOn": "2026-12-02",
+  "readOn": "2026-12-28",
   "lines": [
     "$ 20 /month flat",
     "$ 50 /month min. usageYou'll be charged a minimum of $50/month. Once your usage exceeds this amount, you'll pay as you go.",
@@ -16,7 +16,7 @@
     "~ 660 article updates per day",
     "~ 130K category-scoped chats per day",
     "~ 3K messages indexed per day",
-    "A query or a full-text search uses 1 read unit per GB of the namespace it searches, with a minimum of 0.25. The number of results returned does not change the cost. A hybrid search sent as one request counts once. Two searches merged in your code count twice. On Dedicated Read Nodes, reads are a fix…",
+    "A query or a full-text search uses 1 read unit per GB of the namespace it searches, with a minimum of 0.25. The number of results returned does not change the cost. A hybrid search that filters by text match and ranks by vector counts once. One that merges two rankings counts twice, whether Pinecone…",
     "An upsert uses 1 write unit per KB of the request, with a minimum of 5 per request. An upsert or update that replaces an existing record also counts that record's size. Batching records into fewer requests avoids paying the minimum on each one.",
     "Standard has a $50 monthly minimum. Enterprise has $500. Your usage counts toward the minimum. Anything over it is billed pay-as-you-go.",
     "10 per project",
