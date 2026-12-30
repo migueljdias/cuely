@@ -1,7 +1,7 @@
 {
   "slug": "neon-auth",
   "url": "https://neon.com/pricing",
-  "readOn": "2026-12-23",
+  "readOn": "2026-12-30",
   "lines": [
     "23.6k",
     "$0",
@@ -208,6 +208,7 @@
     "Example: The Launch plan includes 10 branches per project. If you already have 10 branches but create 2 additional branches and keep them for 5 hours each, that'd be 10 extra branch-hours total: 10 × $0.002/hour = $0.02",
     "Spending notifications (Launch and Scale) email your organization at 80% and 100% of a monthly dollar threshold you set. They alert you but don't stop usage.",
     "Startups: early startups that have received venture funding can apply for up to $100k in credits through the Startup Program.",
-    "Agent platforms: platforms that provision databases for their users can apply to the Agent Plan, with sponsored free-tier infrastructure and up to $25,000 in paid-tier credits."
+    "Agent platforms: platforms that provision databases for their users can apply to the Agent Plan, with sponsored free-tier infrastructure and up to $25,000 in paid-tier credits.",
+    "Most production migrations use logical replication, which keeps the source serving traffic until you switch over. Storage on paid plans grows with your data at $0.35 per GB-month, with no volume to provision."
   ]
 }

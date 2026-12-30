@@ -1,7 +1,7 @@
 {
   "slug": "cloudflare-durable-objects",
   "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
-  "readOn": "2026-11-12",
+  "readOn": "2026-12-30",
   "lines": [
     "For each metered dimension, billable usage is the amount consumed in excess of the included monthly allocation. This billable usage is rounded up to the next billable unit before the corresponding rate is applied. For example, 500,000 GB-s of billable compute duration is rounded up to 1,000,000 GB-s…",
     "1 million / month, + $0.15/million",
@@ -29,7 +29,7 @@
     "1,000,000 seconds * 128 MB / 1 GB = 128,000 GB-s.",
     "128,000 GB-s is within the 400,000 GB-s included allocation = $0.00.",
     "Estimated total: $0.15 (requests) + $0.00 (compute duration) + minimum $5/mo usage = $5.15 per month",
-    "100 Durable Objects have 50 WebSocket connections established to each of them.",
+    "Each of 100 Durable Objects accepts 50 new WebSocket connections at the start of each daily eight-hour session. The clients disconnect at the end of the session.",
     "50 WebSocket connections * 100 Durable Objects to establish the WebSockets = 5,000 connections created each day * 30 days = 150,000 WebSocket connection requests.",
     "50 messages per minute * 100 Durable Objects * 60 minutes * 8 hours * 30 days = 72,000,000 WebSocket message requests.",
     "150,000 + (72 million requests / 20 for WebSocket message billing ratio) = 3.75 million billing request.",
