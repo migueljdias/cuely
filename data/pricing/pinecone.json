@@ -1,7 +1,7 @@
 {
   "slug": "pinecone",
   "url": "https://www.pinecone.io/pricing/",
-  "readOn": "2026-12-28",
+  "readOn": "2027-01-01",
   "lines": [
     "$ 20 /month flat",
     "$ 50 /month min. usageYou'll be charged a minimum of $50/month. Once your usage exceeds this amount, you'll pay as you go.",
@@ -55,10 +55,8 @@
     "$0.001/ingestion unit for multi-modal",
     "400 tokens/~300 words per ingestion unit",
     "10M tokens/mo included",
-    "Promo: Doubled to 20M through Dec 31, 2026",
     "$0.20/M tokens",
     "5M tokens/mo included",
-    "Promo: Doubled to 10M through Dec 31, 2026",
     "$0.13-$0.143/M tokens (varies by processing location)",
     "$0.02-$0.022/M tokens (varies by processing location)",
     "$0.16/M tokens",

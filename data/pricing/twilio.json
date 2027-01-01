@@ -1,9 +1,9 @@
 {
   "slug": "twilio",
   "url": "https://www.twilio.com/en-us/sms/pricing/us",
-  "readOn": "2026-11-21",
+  "readOn": "2027-01-01",
   "lines": [
-    "$0.0083",
+    "$0.0093",
     "$0.022",
     "$0.0165",
     "$0.0220",
@@ -34,7 +34,7 @@
     "$1500",
     "$500",
     "** All MMS-enabled Short Codes have a $500 one-time fee charged at time of purchase.",
-    "The base rate to send or receive standard outbound or inbound SMS segments in the US is $0.0083 per 160-character segment across long codes, toll-free numbers, and short codes. Additional carrier fees apply depending on the destination and mobile network operator.",
+    "The base rate to send or receive standard outbound or inbound SMS segments in the US is $0.0093 per 160-character segment across long codes, toll-free numbers, and short codes. Additional carrier fees apply depending on the destination and mobile network operator.",
     "SMS is billed per 160-character segment. MMS is billed at a flat rate that allows for media attachments (up to 5 MB) and up to 1,600 characters of text without triggering multi-segment billing. Outbound MMS in the US costs $0.022 per message across long codes, toll-free, and short codes. Inbound MMS…",
     "US mobile carriers apply additional per-message carrier fees automatically based on the destination network (for example, AT&T charges $0.0035 for outbound SMS, while T-Mobile charges $0.0045). Additionally, US A2P 10DLC and RCS senders are subject to carrier registration onboarding fees. Twilio pas…",
     "Yes. Optional features are billed as add-ons: the Engagement Suite (link shortening, click tracking, and scheduling) costs $0.015 per outbound SMS (with the first 1,000 free monthly), and the Compliance Toolkit costs $0.015 per outbound SMS. A processing fee of $0.001 is applied per message that ter…"

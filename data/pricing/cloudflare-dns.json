@@ -1,7 +1,7 @@
 {
   "slug": "cloudflare-dns",
   "url": "https://www.cloudflare.com/plans/",
-  "readOn": "2026-11-12",
+  "readOn": "2027-01-01",
   "lines": [
     "$0",
     "$20",
@@ -44,7 +44,7 @@
     "$2.00 / browser",
     "$0.002 / Dynamic Worker",
     "10 GB-month",
-    "$0.015 / GB-month",
+    "$0.0185 / GB-month",
     "1 million",
     "$4.50 / million requests",
     "10 million",
